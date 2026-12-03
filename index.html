@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>奧爾樂透選號｜V14-CB BINGO 深灰模式介面修正</title>
+<title>奧爾樂透選號｜V14-CF 精簡介面</title>
 <style>
 :root{--blue:#165DFF;--blue2:#0B3B9E;--yellow:#FFD54A;--red:#D93025;--bg:#F6F8FC;--card:#fff;--text:#172033;--muted:#667085;--line:#E3E8F0;--green:#1A7F37}
 *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);padding-bottom:92px}
@@ -2177,6 +2177,69 @@ html[data-ui-theme="charcoal"] #buJournalSheet .cd-bingo-award{color:#dae3eb}
 html[data-ui-theme="charcoal"] #buJournalSheet .cd-bingo-award-winning strong{color:#ffb588}
 html[data-ui-theme="charcoal"] #buJournalSheet .cd-bingo-other summary{color:#c1ddff}
 @media(max-width:600px){#buJournalSheet .cd-bingo-line{padding:8px 0}#buJournalSheet .cd-bingo-bet-line{font-size:14px;gap:4px}#buJournalSheet .cd-bingo-numbers{font-size:14px;line-height:1.8}}
+</style>
+
+<style id="v14cf-remove-ui-annotations">
+/* Interface-only cleanup: keep error/status/winning indicators, form labels and computational logic. */
+#mobileFlowHint,
+#modelInfoWrap,
+#preorderBox .sub,
+#bsPreorderNotice,
+#bingoTimeNote,
+#lottoMachine .bingo-note,
+#lottoMachine .combo39-note,
+#lottoMachine .star3-note,
+#lottoMachine .smart-note,
+#lottoMachine .mainmeal-note,
+#lottoMachine .self-note,
+#lottoMachine .column-inline-hint,
+#lottoMachine .column-valid,
+#lottoMachine .column-inline-head .sub,
+#lottoMachine .mobile-column-help,
+#lottoMachine .combo-placeholder-description,
+#lottoMachine #comboPlayStatus,
+#lottoMachine #conveniencePanel > p,
+#lottoMachine .convenience-help,
+#lottoMachine .convenience-unit-hint,
+#lottoMachine .convenience-selected,
+#lottoMachine .combo39-controls .sub,
+#lottoMachine .mainmeal-inline .sub,
+#lottoMachine .self-inline .sub,
+#lottoMachine .smart-inline .sub,
+#lottoMachine .column-inline .sub,
+#lottoMachine .bingo-time-note,
+#bbSmart4Panel .bb-smart-explain,
+#bbSmart4Panel .bb-smart-hint,
+#bfDesktopSmartEntry .bf-quick-explain,
+#aqWeightHint,
+#bgEngineHint,
+#blSmartDisabledNote,
+#qrSafetyReminder,
+#homeQrMsg:not(.error):not(.warn),
+.page[data-page="qrresult"] .qr-result-note,
+.page[data-page="qrresult"] .qr-page-summary,
+.page[data-page="qrresult"] #qrResultPayload,
+.page .sub:not([id]),
+.fixed-note,
+#archiveSheetHint,
+#bzRepreorderDialog .bz-repreorder-card > p,
+#buJournalSheet .bu-journal-header small,
+#buJournalSheet .ca-period-note,
+#buJournalSheet .ca-bingo-selection > small,
+#buJournalSheet .ca-bingo-caution,
+#buJournalSheet .ca-bingo-set-only,
+#buJournalSheet .ca-preview-hint,
+#buJournalSheet .bu-journal-disclaimer,
+#buJournalSheet .ca-locked-date small,
+#awPrinterDialog .ax-settings-section > p,
+#awPosDialog .aw-panel > p,
+.av-a4-card > p,
+.bl-preview-note {
+  display:none !important;
+}
+/* Keep controls and content compact when their explanatory note is gone. */
+#buJournalSheet .bu-journal-header h2{margin-bottom:0}
+#lottoMachine .combo-placeholder-heading{margin-bottom:9px}
 </style>
 </head>
 <body>
@@ -10394,10 +10457,10 @@ window.addEventListener('aoer:draw-calendar-updated',()=>{
  const favorites=document.getElementById('mobileFavoritesEntry');if(favorites){const row=document.createElement('div');row.id='buHomeRecords';favorites.parentNode.insertBefore(row,favorites);row.appendChild(favorites);row.appendChild(journalBtn);}
  const qrBtn=document.createElement('button');qrBtn.type='button';qrBtn.id='buQrJournalEntry';qrBtn.textContent='▤';qrBtn.setAttribute('aria-label','選號記錄');qrBtn.title='加入選號記錄';qrBtn.setAttribute('aria-pressed','true');qrBtn.textContent='☑ 記錄';document.getElementById('archiveToggleFav')?.before(qrBtn);let saveQr=true,fromNotebook=false,lastQrSnapshot=null,lastQrNoteIds=[];function syncQrSwitch(){qrBtn.setAttribute('aria-pressed',String(saveQr));qrBtn.textContent=(saveQr?'☑':'☐')+' 記錄';qrBtn.title=saveQr?'製作 QR 時加入選號記錄':'不加入選號記錄';}syncQrSwitch();
  const screen=document.createElement('section');screen.id='buJournalSheet';screen.hidden=true;screen.setAttribute('role','dialog');screen.setAttribute('aria-modal','true');screen.setAttribute('aria-label','選號記錄');
- screen.innerHTML=`<div class="bu-journal-panel"><header class="bu-journal-header"><div><h2>選號記錄</h2><small>製作 QR 可選擇是否存檔；未購買記錄保留14天；BINGO已設定對獎時間者除外</small></div><button type="button" id="buJournalClose" aria-label="關閉記錄">✕</button></header><div class="bu-journal-tools" id="bvJournalToolbar"><button id="bzJournalTopBack" type="button" aria-label="返回選號記錄" title="返回選號記錄" hidden>‹</button><span id="buJournalCount"></span><button id="buJournalRecheck" type="button">更新對獎</button><button id="buJournalExport" type="button">匯出備份</button><button id="bwJournalImport" type="button">匯入備份</button><input id="bwImportFile" type="file" accept="application/json,.json" hidden><button id="bvDeleteMode" type="button">刪除</button><button id="bvSelectAll" type="button" hidden>全選</button><button id="bvDeleteSelected" type="button" hidden disabled>刪除 (0)</button><button id="bvDeleteCancel" type="button" hidden>取消</button></div><div id="buJournalEntries"></div></div>`;
+ screen.innerHTML=`<div class="bu-journal-panel"><header class="bu-journal-header"><div><h2>選號記錄</h2></div><button type="button" id="buJournalClose" aria-label="關閉記錄">✕</button></header><div class="bu-journal-tools" id="bvJournalToolbar"><button id="bzJournalTopBack" type="button" aria-label="返回選號記錄" title="返回選號記錄" hidden>‹</button><span id="buJournalCount"></span><button id="buJournalRecheck" type="button">更新對獎</button><button id="buJournalExport" type="button">匯出備份</button><button id="bwJournalImport" type="button">匯入備份</button><input id="bwImportFile" type="file" accept="application/json,.json" hidden><button id="bvDeleteMode" type="button">刪除</button><button id="bvSelectAll" type="button" hidden>全選</button><button id="bvDeleteSelected" type="button" hidden disabled>刪除 (0)</button><button id="bvDeleteCancel" type="button" hidden>取消</button></div><div id="buJournalEntries"></div></div>`;
  document.body.appendChild(screen);
  const redate=document.createElement('div');redate.id='bzRepreorderDialog';redate.hidden=true;redate.setAttribute('role','dialog');redate.setAttribute('aria-modal','true');redate.setAttribute('aria-label','重新指定預購日期');
- redate.innerHTML='<div class="bz-repreorder-card"><h3>重新指定預購日期</h3><p>請確認這張 QR 的新指定日期。確認後會重新編碼，並新增一筆選號記錄，舊記錄不變。</p><label for="bzRepreorderSelect">新的指定日期</label><select id="bzRepreorderSelect"></select><div class="bz-repreorder-buttons"><button type="button" id="bzRepreorderCancel">取消</button><button type="button" id="bzRepreorderConfirm">確認並製作 QR</button></div></div>';
+ redate.innerHTML='<div class="bz-repreorder-card"><h3>重新指定預購日期</h3><label for="bzRepreorderSelect">新的指定日期</label><select id="bzRepreorderSelect"></select><div class="bz-repreorder-buttons"><button type="button" id="bzRepreorderCancel">取消</button><button type="button" id="bzRepreorderConfirm">確認並製作 QR</button></div></div>';
  document.body.appendChild(redate);
  let redateNoteId='';
  function openRepreorder(item){
@@ -10573,9 +10636,9 @@ window.addEventListener('aoer:draw-calendar-updated',()=>{
   const sourceNote=item.paid?`<small class="ca-period-note">${bingoGame?'BINGO 使用分鐘級的連續期號，尚無法由每日開獎日曆判定各期，請以實體彩券為準。':fixed?'指定預購日期已鎖定，可於開獎後自動對獎。':info?.dateSource==='user-adjusted'?'已手動調整首期。':'以確認購買時的 20:00 分界自動選定首期，請核對實體彩券。'}這裡的日期代表對獎期別，不是實際交易時間。</small>`:'';
   const bingoCore=window.AoerBingoJournal,bs=item.bingoStart,configured=!!(bs?.date&&bs?.time);
   const today=taipeiNow().date,timeOptions=Array.from({length:203},(_,i)=>{const m=425+i*5,t=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');return `<option value="${t}" ${bs?.time===t?'selected':''}>${t}</option>`;}).join('');
-  const bingoControl=bingoGame?`<section class="ca-bingo-selection"><h4>設定第一期對獎日期與時間</h4><div class="ca-bingo-fields"><label>開獎日期<input id="caBingoDate" type="date" value="${safe(bs?.date||today)}"></label><label>開獎時間<select id="caBingoTime"><option value="">請選擇時間</option>${timeOptions}</select></label></div><button type="button" id="caBingoConfirm">${configured?'重新設定並對獎':'確認並開始對獎'}</button><small>以第一期為起點，自動依後續 ${n} 期排程對獎。設定後不再依未購買14天規則自動刪除。</small>${configured?`<div class="ca-bingo-slots">${bingoCore.slots(bs.date,bs.time,n).map((x,i)=>`<span>第${i+1}期　${roc(x.date)}　${x.time}</span>`).join('')}</div>`:''}</section>`:'';
+  const bingoControl=bingoGame?`<section class="ca-bingo-selection"><h4>設定第一期對獎日期與時間</h4><div class="ca-bingo-fields"><label>開獎日期<span class="ce-bingo-date-shell"><span class="ce-bingo-date-display" aria-hidden="true"><span id="ceBingoDateText">${safe((bs?.date||today).split('-').map((v,i)=>i===0?v+'年':i===1?Number(v)+'月':Number(v)+'日').join(''))}</span><svg class="ce-bingo-date-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span><input id="caBingoDate" type="date" value="${safe(bs?.date||today)}" aria-label="選擇第一期開獎日期" /></span></label><label>開獎時間<select id="caBingoTime"><option value="">請選擇時間</option>${timeOptions}</select></label></div><button type="button" id="caBingoConfirm">${configured?'重新設定並對獎':'確認並開始對獎'}</button>${configured?`<div class="ca-bingo-slots">${bingoCore.slots(bs.date,bs.time,n).map((x,i)=>`<span>第${i+1}期　${roc(x.date)}　${x.time}</span>`).join('')}</div>`:''}</section>`:'';
   const purchaseControl=bingoGame?'<span class="ca-bingo-set-only">於下方設定對獎時間</span>':`<button type="button" id="bzJournalPaidButton" class="bz-purchase-toggle ${item.paid?'is-purchased':'is-unpurchased'}" aria-pressed="${item.paid?'true':'false'}">${item.paid?'✓ 已購買':'未購買'}</button>`;
-  const drawSection=bingoGame?(configured?`<h4>對獎明細</h4>${drawResultReport(item)}${(item.results||[]).some(r=>Array.isArray(r.balls)&&!r.reason)?`<div class="ca-bingo-total"><b>${(item.results||[]).some(r=>r.reason==='查無獎號')?'已取得獎號期數中獎':'中獎'} ${Number(item.bingoWinCount)||0} 注</b><span>一般獎金表參考：${priceFmt(item.prizeTotal)} 元</span></div>`:''}<small class="ca-bingo-caution">獎金按一般固定獎金表估算，未包含加碼、單期總獎金上限分配或其他活動變動，正式金額請以台彩公告及彩券正本為準。</small>`:''):(item.paid?`<h4>對獎明細</h4>${drawResultReport(item)}<div class="bv-total-prize"><span>${item.status==='pending'?'目前已確認中獎總金額':'中獎總金額'}</span><strong>${priceFmt(item.prizeTotal)} 元</strong></div>`:'');
+  const drawSection=bingoGame?(configured?`<h4>對獎明細</h4>${drawResultReport(item)}${(item.results||[]).some(r=>Array.isArray(r.balls)&&!r.reason)?`<div class="ca-bingo-total"><b>${(item.results||[]).some(r=>r.reason==='查無獎號')?'已取得獎號期數中獎':'中獎'} ${Number(item.bingoWinCount)||0} 注</b><span>一般獎金表參考：${priceFmt(item.prizeTotal)} 元</span></div>`:''}`:''):(item.paid?`<h4>對獎明細</h4>${drawResultReport(item)}<div class="bv-total-prize"><span>${item.status==='pending'?'目前已確認中獎總金額':'中獎總金額'}</span><strong>${priceFmt(item.prizeTotal)} 元</strong></div>`:'');
   entries.innerHTML=`<div class="bu-journal-detail"><div class="bv-detail-heading">${gameLogo(item)}<div class="bu-journal-detail-status ${item.status}">${titleStatus(item)}</div></div><div class="bv-detail-title-row"><h4>投注明細</h4>${purchaseControl}</div>${item.paid&&!bingoGame?`<div class="bw-purchase-details"><div class="bz-purchased-time">購買於 ${safe(rocTime(item.paidAt))}</div><label class="ca-purchase-label">實際購買日期（對獎首期）${dateControl}${dateRange}</label>${sourceNote}</div><div class="bv-period-summary ca-next-draw"><b>${safe(progress.text)}</b>${progress.complete&&item.status==='pending'?'<span>已過預計開獎日，仍有結果等待台彩官方核對。</span>':''}</div>`:''}${bingoControl}${group}${drawSection}<div class="bx-detail-qr"><button type="button" id="bxRecreateQr">製作QR Code</button></div><p class="bu-journal-disclaimer">${bingoGame?'BINGO 對獎時間由使用者指定，請核對彩券票面。':item.paid?'已標記完成購買。':'尚未確認購買。'}日期與獎金為對獎參考；實際購買日、投注期別與派彩請以彩券及台彩官方公告為準。</p></div>`;
  }
  function updateDeleteTools(){tool('buJournalRecheck').hidden=deleteMode;tool('buJournalExport').hidden=deleteMode;tool('bwJournalImport').hidden=deleteMode;tool('bvDeleteMode').hidden=deleteMode;tool('bvDeleteMode').textContent=selectedId?'刪除這筆':'刪除';tool('bvSelectAll').hidden=!deleteMode;tool('bvDeleteSelected').hidden=!deleteMode;tool('bvDeleteCancel').hidden=!deleteMode;tool('bvDeleteSelected').disabled=selectedIds.size===0;tool('bvDeleteSelected').textContent=`刪除 (${selectedIds.size})`;tool('bvSelectAll').textContent=selectedIds.size===read().length&&selectedIds.size?'取消全選':'全選';screen.classList.toggle('bv-deleting',deleteMode);}
@@ -10665,7 +10728,20 @@ window.addEventListener('aoer:draw-calendar-updated',()=>{
   }
   if(write(list)){render();updateUnreadDot();if(item.paid)checkAll(true);}
  }
+ entries.addEventListener('input',e=>{
+  if(e.target.id==='caBingoDate'){
+   const span=entries.querySelector('#ceBingoDateText');
+   const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(e.target.value||'');
+   if(span&&m)span.textContent=Number(m[1])+'年'+Number(m[2])+'月'+Number(m[3])+'日';
+  }
+ });
  entries.addEventListener('change',e=>{
+  if(e.target.id==='caBingoDate'){
+   const span=entries.querySelector('#ceBingoDateText');
+   const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(e.target.value||'');
+   if(span&&m)span.textContent=Number(m[1])+'年'+Number(m[2])+'月'+Number(m[3])+'日';
+   return;
+  }
   if(e.target.matches('.by-card-paid-input')){setPurchased(e.target.dataset.paidId,e.target.checked);return;}
   if(e.target.id==='bwPurchaseDate'){
    const value=e.target.value,list=read(),item=list.find(x=>x.id===selectedId),cal=window.AoerDrawCalendar;
@@ -10885,5 +10961,46 @@ html[data-ui-theme="charcoal"] #lottoMachine #powerSecondZone .power-second-head
  };
 })();
 </script>
+<style id="v14ce-bingo-date-mobile-ios-fix">
+/* Mobile Safari renders localized native date text with an oversized intrinsic box.
+   Show a fixed-size visual field and overlay the real, invisible native date input.
+   The native input still opens the system date picker and retains the ISO value. */
+#buJournalSheet .ca-bingo-fields{min-width:0;max-width:100%;box-sizing:border-box}
+#buJournalSheet .ca-bingo-fields label{min-width:0;max-width:100%;box-sizing:border-box}
+#buJournalSheet .ce-bingo-date-shell{
+  display:block;position:relative;isolation:isolate;
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  height:48px;min-height:48px;max-height:48px;
+  margin:0;overflow:hidden;border-radius:10px;
+}
+#buJournalSheet .ce-bingo-date-display{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;box-sizing:border-box;padding:0 12px;
+  width:100%;height:48px;min-width:0;max-width:100%;
+  font:800 16px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;
+  color:#28394e;background:#fff;border:1px solid #bfcbd6;border-radius:10px;
+  white-space:nowrap;pointer-events:none;
+}
+#buJournalSheet .ce-bingo-date-display #ceBingoDateText{display:block;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#buJournalSheet .ce-bingo-date-icon{flex:none;opacity:.8}
+#buJournalSheet .ce-bingo-date-shell #caBingoDate{
+  -webkit-appearance:none!important;appearance:none!important;
+  display:block!important;position:absolute!important;inset:0!important;z-index:2!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+  opacity:0!important;background:transparent!important;color:transparent!important;
+  cursor:pointer!important;box-shadow:none!important;pointer-events:auto!important;
+}
+#buJournalSheet .ce-bingo-date-shell:focus-within .ce-bingo-date-display{outline:3px solid #4b8bd2;outline-offset:-3px}
+html[data-ui-theme="charcoal"] #buJournalSheet .ce-bingo-date-display{
+  background:#26343b;color:#f4f6f9;border-color:#637787;
+}
+@media(max-width:600px){
+ #buJournalSheet .ca-bingo-fields{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;width:100%!important;}
+ #buJournalSheet .ca-bingo-fields label{width:100%!important;min-width:0!important;grid-column:1/-1!important}
+ #buJournalSheet .ce-bingo-date-shell{width:100%!important;max-width:100%!important}
+}
+</style>
 </body>
 </html>
