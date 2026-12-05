@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>奧爾樂透選號｜V14-CO 歷史獎號開啟時同步</title>
+<title>奧爾樂透選號｜V14-CP 歷史獎號開啟時同步</title>
 <style>
 :root{--blue:#165DFF;--blue2:#0B3B9E;--yellow:#FFD54A;--red:#D93025;--bg:#F6F8FC;--card:#fff;--text:#172033;--muted:#667085;--line:#E3E8F0;--green:#1A7F37}
 *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);padding-bottom:92px}
@@ -779,6 +779,7 @@ body.convenience-mode #conveniencePlayBtn{background:linear-gradient(145deg,#68a
     // 優先序：取消日期 > 額外加開 > 高優先度活動 > 一般週期。
     if(schedule.cancelledDates?.includes(dateText))return false;
     if(schedule.addedDates?.includes(dateText))return true;
+    if(window.AoerDrawCalendar?.isSpecialDate?.(gameId,dateText))return true;
     const spans=(schedule.specialPeriods||[]).filter(x=>x.start<=dateText&&dateText<=x.end);
     const weekday=new Date(dateText+'T00:00:00Z').getUTCDay();
     if(spans.length){
@@ -1623,6 +1624,12 @@ html[data-ui-theme="charcoal"] :is(#star3Controls,#star4Controls) .star3-note{co
 const TODAY_ZONE='Asia/Taipei';
 const BASE_WEEKDAYS={lotto649:[2,5],'49combo':[2,5],power:[1,4],'539':[1,2,3,4,5,6],'39combo':[1,2,3,4,5,6],'3star':[1,2,3,4,5,6],'4star':[1,2,3,4,5,6],bingo:[0,1,2,3,4,5,6]};
 const LOCAL_ADDITIONS={lotto649:["2026-02-12", "2026-02-14", "2026-02-15", "2026-02-16", "2026-02-18", "2026-02-19", "2026-02-21", "2026-02-22", "2026-02-23", "2026-02-25", "2026-02-26", "2026-02-28", "2026-03-01", "2026-03-02"],'49combo':["2026-02-12", "2026-02-14", "2026-02-15", "2026-02-16", "2026-02-18", "2026-02-19", "2026-02-21", "2026-02-22", "2026-02-23", "2026-02-25", "2026-02-26", "2026-02-28", "2026-03-01", "2026-03-02"],'539':["2026-02-15", "2026-02-22", "2026-03-01"],'39combo':["2026-02-15", "2026-02-22", "2026-03-01"],'3star':["2026-02-15", "2026-02-22", "2026-03-01"],'4star':["2026-02-15", "2026-02-22", "2026-03-01"]};
+
+// Official 116 (2027) added-draw dates: https://lotto.ctbcbank.com/news1151201.htm
+const OFFICIAL_SPRING_2027_EXTRA={lotto649:["2027-02-01", "2027-02-03", "2027-02-04", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-10", "2027-02-11", "2027-02-13", "2027-02-14", "2027-02-15", "2027-02-17", "2027-02-18", "2027-02-20"],'49combo':["2027-02-01", "2027-02-03", "2027-02-04", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-10", "2027-02-11", "2027-02-13", "2027-02-14", "2027-02-15", "2027-02-17", "2027-02-18", "2027-02-20"],'539':["2027-02-07", "2027-02-14"],'39combo':["2027-02-07", "2027-02-14"],'3star':["2027-02-07", "2027-02-14"],'4star':["2027-02-07", "2027-02-14"]};
+for(const [game,added] of Object.entries(OFFICIAL_SPRING_2027_EXTRA)){
+ LOCAL_ADDITIONS[game]=[...new Set([...(LOCAL_ADDITIONS[game]||[]),...added])].sort();
+}
 const BUILTIN_PROMOTIONS=[{"description":"每期獨立加開8碼；請以台彩當期正式結果為準。","draws":[{"date":"2026-09-15","numbers":[5,8,13,15,16,22,28,34],"period":"115000088"},{"date":"2026-09-18","numbers":[9,13,17,20,29,32,40,44],"period":"115000089"},{"date":"2026-09-22","numbers":[3,15,26,27,31,34,39,46],"period":"115000090"},{"date":"2026-09-25","numbers":[1,10,11,25,37,41,42,49],"period":"115000091"},{"date":"2026-09-29","numbers":[10,17,34,40,41,42,44,47],"period":"115000092"},{"date":"2026-10-02","numbers":[1,10,19,27,31,43,44,47],"period":"115000093"},{"date":"2026-10-06","numbers":[1,11,19,34,36,38,42,48],"period":"115000094"},{"date":"2026-10-09","numbers":[9,13,18,28,29,31,38,42],"period":"115000095"},{"date":"2026-10-13","numbers":[10,19,24,34,40,42,45,46],"period":"115000096"},{"date":"2026-10-16","numbers":[18,20,22,23,31,43,44,47],"period":"115000097"},{"date":"2026-10-20","numbers":[3,6,16,17,19,24,36,37],"period":"115000098"},{"date":"2026-10-23","numbers":[15,16,24,29,35,38,44,45],"period":"115000099"}],"end":"2026-10-23","hideAfter":"2027-01-23","id":"2026-midautumn-lotto649","lastDrawDate":"2026-10-23","numbersSource":"https://news.tvbs.com.tw/life/4019703","officialRules":"https://lotto.ctbcbank.com/news1150908.htm","start":"2026-09-15","title":"115年大樂透中秋加碼","verification":"media-reported"}];
 const FEED_PATH=window.AOER_SYNC_FEED_URL||'https://meji0196.github.io/our-lotto-sync/aoer-schedule.json';
 const CACHE_KEY='aoer-schedule-feed-v1';
@@ -1659,6 +1666,7 @@ function validate(raw){
 function readCache(){try{const j=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(j){remote=validate(j);source='已保存的公告日曆';}}catch(e){/* Ignore invalid cache. */}}
 function activeGame(game){const b=archiveBuiltIn.games[game]||{},r=remote?.games?.[game]||{};return {weekdays:r.weekdays||b.weekdays||BASE_WEEKDAYS[game]||[2,5],addedDates:new Set([...(b.addedDates||[]),...(r.addedDates||[])]),cancelledDates:new Set([...(b.cancelledDates||[]),...(r.cancelledDates||[])])};}
 function isDrawDate(game,iso){if(!goodIso(iso))return false;const g=activeGame(game);if(g.cancelledDates.has(iso))return false;if(g.addedDates.has(iso))return true;return g.weekdays.includes(new Date(iso+'T00:00:00Z').getUTCDay());}
+function isSpecialDate(game,iso){return Array.isArray(OFFICIAL_SPRING_2027_EXTRA[game])&&OFFICIAL_SPRING_2027_EXTRA[game].includes(iso);}
 function nextDates(game,afterIso,count){if(!Object.hasOwn(BASE_WEEKDAYS,game)||!goodIso(afterIso)||!Number.isInteger(count)||count<1||count>100)throw Error('開獎日曆參數錯誤');const out=[];for(let n=0;n<500&&out.length<count;n++){const day=plusDay(afterIso,n);if(isDrawDate(game,day))out.push(day)}return out;}
 function promotions(){const result=new Map(BUILTIN_PROMOTIONS.map(p=>[p.id,p]));for(const p of remote?.promotions||[])result.set(p.id,p);return [...result.values()];}
 function promoByPeriod(period){const per=String(period);for(const p of promotions()){const draw=p.draws.find(d=>d.period===per);if(draw)return {...p,draw};}return null;}
@@ -1675,10 +1683,9 @@ async function refresh(force=false){if(location.protocol==='file:'&&!/^https:\/\
  }catch(e){lastError=String(e.message||e);return {ok:false,reason:lastError}}finally{inflight=null}})();return inflight;
 }
 readCache();
-window.AoerDrawCalendar=Object.freeze({today,isDrawDate,nextDates,promotions,currentPromos,promoByPeriod,status,refresh,validate});
+window.AoerDrawCalendar=Object.freeze({today,isDrawDate,isSpecialDate,nextDates,promotions,currentPromos,promoByPeriod,status,refresh,validate});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>refresh(),{once:true});else refresh();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-setInterval(()=>{if(!document.hidden)refresh()},6*60*60*1000);
+// Calendar refresh happens only on app load; no background schedule polling.
 })();
 </script>
 <style id="v14bs-promotion-ui">
@@ -5405,6 +5412,37 @@ function showV003QrResultPage(bets,periodCount=1,opts={}){
     renderQrResultPage(0);showAppPage('qrresult'); window.dispatchEvent(new CustomEvent('aoer:qr-created',{detail:window.__lottoArchiveBridge?.capture()}));
   }catch(e){alert('QR 產生失敗：'+String(e.message||e));}
 }
+
+// V14-CP: bridge official spring package purchase dates into the existing Lotto 649 V003 encoder.
+window.__aoerSpringBuildQr=function(plans){
+  const activity=window.AoerSpringEnvelopeTest?.status?.();
+  if(!activity||activity.mode!=='on-sale'||activity.verified!==true||activity.syncedThisOpen!==true)
+    throw new Error('春節活動尚未完成當次開啟時的正式販售資訊核對。');
+  if(!v003SelfTest())throw new Error('大樂透 QR 樣本檢查失敗。');
+  if(!Array.isArray(plans)||!plans.length||plans.length>35)throw new Error('請先選擇有效的投注日期。');
+  const cal=window.AoerDrawCalendar;
+  if(!cal)throw new Error('缺少開獎日曆，無法確認預購日期。');
+  const day=cal.today(),hasToday=activity.availableDates.includes(day);
+  const start=hasToday?day:new Date(Date.parse(day+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+  const allowed=cal.nextDates('lotto649',start,GAME_CONFIGS.lotto649.preorderCount||9);
+  const unique=new Set(),pages=[];
+  for(const plan of plans){
+    if(!plan||!/^\d{4}-\d{2}-\d{2}$/.test(plan.date)||unique.has(plan.date))throw new Error('活動日期無效或重複。');
+    unique.add(plan.date);
+    const offset=allowed.indexOf(plan.date);
+    if(offset<0)throw new Error(plan.date+' 不在目前可預購的開獎日期範圍內。');
+    if(!activity.availableDates.includes(plan.date))throw new Error('該日期尚未由官方販售資訊確認：'+plan.date);
+    if(!Array.isArray(plan.rows)||!plan.rows.length||plan.rows.length>30)throw new Error('每個日期應有 1～30 注。');
+    const all=plan.rows.map(r=>[...r].map(Number).sort((a,b)=>a-b));
+    for(const row of all){if(row.length!==6||row.some(n=>!Number.isInteger(n)||n<1||n>49)||new Set(row).size!==6)throw new Error('投注號碼必須是 1～49 的六個不同數字。');}
+    for(let i=0;i<all.length;i+=10)pages.push(buildQrPage(all.slice(i,i+10),1,offset,plan.date,i,'lotto649'));
+  }
+  if(!pages.length)throw new Error('目前沒有可以製作 QR 的日期。');
+  qrResultState={pages,current:0,columnExpanded:false,allowPrintAll:pages.length>1,overall:{rows:pages.reduce((n,p)=>n+p.rows.length,0),total:pages.reduce((n,p)=>n+p.total,0)},periodCount:1,startOffset:pages[0].startOffset,preorderDate:pages[0].preorderDate,gameId:'lotto649'};
+  renderQrResultPage(0);showAppPage('qrresult');
+  window.dispatchEvent(new CustomEvent('aoer:qr-created',{detail:window.__lottoArchiveBridge?.capture()}));
+  return {pages:pages.length,amount:qrResultState.overall.total};
+};
 window.__lottoQrSwipeAdvance=function(delta){
   if(!qrResultState?.pages?.length)return false;
   const next=qrResultState.current+delta;
@@ -5772,7 +5810,7 @@ function fmtDateTW(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(
 function buildPreorderDates(count=gameCfg().preorderCount||10){const cal=window.AoerDrawCalendar; if(cal){try{const start=cal.today();const tomorrow=new Date(Date.parse(start+'T00:00:00Z')+86400000).toISOString().slice(0,10);return cal.nextDates(currentGame,tomorrow,count).map(iso=>new Date(iso+'T12:00:00'));}catch(e){console.warn('公告日曆計算失敗，使用正常週期',e)}}const out=[],d=new Date(),days=new Set(gameCfg().drawDays||[2,5]);d.setHours(12,0,0,0);d.setDate(d.getDate()+1);for(let guard=0;guard<120&&out.length<count;guard++){if(days.has(d.getDay()))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
 function isoLocalDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function preorderOffsetForDate(v){const count=gameCfg().preorderCount||10,dates=buildPreorderDates(count),idx=dates.findIndex(d=>isoLocalDate(d)===v);if(idx<0)throw new Error(`指定預購日期不在目前可選的${count}個開獎日內。`);return idx}
-function renderPurchaseMode(){const sel=document.getElementById('preorderDate');if(!sel)return;if(currentGame==='bingo'){preorderDate='';purchaseMode='consecutive';sel.innerHTML='<option value="">—</option>';sel.value='';sel.disabled=true;renderMachineTotal();return}sel.disabled=false;const dates=buildPreorderDates(gameCfg().preorderCount||10);sel.innerHTML='<option value="">不指定預購日期</option>'+dates.map(d=>{const v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return `<option value="${v}">${fmtDateTW(d)}</option>`}).join('');const wasInvalid=!!preorderDate&&!dates.some(d=>isoLocalDate(d)===preorderDate);if(wasInvalid){preorderDate='';const warning=document.getElementById('bsPreorderNotice');if(warning)warning.textContent='已公告的開獎日程有變動，原指定日期不再可選，請重新確認。';}sel.value=preorderDate||'';purchaseMode=preorderDate?'preorder':'consecutive';renderMachineTotal()}
+function renderPurchaseMode(){const sel=document.getElementById('preorderDate');if(!sel)return;if(currentGame==='bingo'){preorderDate='';purchaseMode='consecutive';sel.innerHTML='<option value="">—</option>';sel.value='';sel.disabled=true;renderMachineTotal();return}sel.disabled=false;const dates=buildPreorderDates(gameCfg().preorderCount||10);sel.innerHTML='<option value="">不指定預購日期</option>'+dates.map(d=>{const v=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;return `<option value="${v}">${fmtDateTW(d)}${window.AoerDrawCalendar?.isSpecialDate?.(currentGame,v)?'｜春節加開':''}</option>`}).join('');const wasInvalid=!!preorderDate&&!dates.some(d=>isoLocalDate(d)===preorderDate);if(wasInvalid){preorderDate='';const warning=document.getElementById('bsPreorderNotice');if(warning)warning.textContent='已公告的開獎日程有變動，原指定日期不再可選，請重新確認。';}sel.value=preorderDate||'';purchaseMode=preorderDate?'preorder':'consecutive';renderMachineTotal()}
 let manualPicked=new Set(),powerSecondPicked=new Set(),periods=1,currentBetIndex=0;
 const combo39PlaySelections=Array(10).fill(2),combo39MultiplierSelections=Array(10).fill(1);
 const combo39MultiPlaySelections=Array.from({length:10},()=>new Set([2]));
@@ -11650,92 +11688,183 @@ html[data-ui-theme="charcoal"] .spring-combo-entry{background:#4d4640!important;
 @media(max-width:360px){#springEnvelopeLayer .spring-date-grid{grid-template-columns:1fr}#springEnvelopeLayer .spring-date-check b{font-size:16px}}
 </style>
 
-<script id="v14-co-spring-envelope-interaction">
+<style id="v14-cp-spring-availability-style">
+#springEnvelopeLayer .spring-sale-status{font-size:12px;line-height:1.65;margin:-5px 0 13px;color:var(--spring-muted)}
+#springEnvelopeLayer .spring-sale-status a{text-decoration:underline;color:inherit;text-underline-offset:3px}
+#springEnvelopeLayer .spring-date-card.spring-date-locked{opacity:.44;filter:grayscale(.36)}
+#springEnvelopeLayer .spring-date-card.spring-date-locked .spring-locked-date{display:block;grid-column:1/-1;color:var(--spring-muted);font-size:11px;margin-top:-7px}
+#springEnvelopeLayer .spring-preview-actions #springRealQrButton{background:#246b39;color:white;border:1px solid #246b39}
+#springEnvelopeLayer .spring-test-tag{white-space:nowrap}
+@media(max-width:600px){#springEnvelopeLayer .spring-sale-status{font-size:11px}}
+</style>
+<script id="v14-cp-spring-envelope-availability">
 (function(){'use strict';
- // Testing is explicitly open. Production requires a separately confirmed campaign.
- const TEST_MODE=true;
- const CAMPAIGN={confirmed:false,name:'大樂透春節大紅包',start:'2027-02-01',end:'2027-02-20'};
- const EXTRA_DATES=new Set(['2027-02-01','2027-02-03','2027-02-04','2027-02-06','2027-02-07','2027-02-08','2027-02-10','2027-02-11','2027-02-13','2027-02-14','2027-02-15','2027-02-17','2027-02-18','2027-02-20']);
+ const TEST_MODE=true; // Testing remains available even before selling information is officially verified.
+ const OFFICIAL_CALENDAR='https://lotto.ctbcbank.com/news1151201.htm';
+ const FEED_URL=window.AOER_SPRING_SALES_FEED_URL||'https://meji0196.github.io/our-lotto-sync/aoer-spring-sales.json';
+ const LOTTO_EXTRA=new Set(["2027-02-01", "2027-02-03", "2027-02-04", "2027-02-06", "2027-02-07", "2027-02-08", "2027-02-10", "2027-02-11", "2027-02-13", "2027-02-14", "2027-02-15", "2027-02-17", "2027-02-18", "2027-02-20"]);
+ const baseDates=[];
  const iso=d=>d.toISOString().slice(0,10);
- const dates=[];
- for(let t=new Date(CAMPAIGN.start+'T12:00:00Z');iso(t)<=CAMPAIGN.end;t=new Date(t.getTime()+86400000)){
+ for(let t=new Date('2027-02-01T12:00:00Z');iso(t)<='2027-02-20';t=new Date(t.getTime()+86400000)){
    const weekday=t.getUTCDay(),day=iso(t);
-   if(weekday===2||weekday===5||EXTRA_DATES.has(day))dates.push(day);
+   if(weekday===2||weekday===5||LOTTO_EXTRA.has(day))baseDates.push(day);
  }
- const today=()=>{try{return window.AoerDrawCalendar?.today?.()||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/\//g,'-')}catch(_){return new Date().toISOString().slice(0,10)}};
- const openAllowed=()=>TEST_MODE||(CAMPAIGN.confirmed&&dates.some(d=>d>=today()));
- const state={selected:new Set(dates),counts:Object.fromEntries(dates.map(d=>[d,1])),sameNumbers:false,preview:null};
+ const goodDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+ const goodAt=s=>typeof s==='string'&&/^202[6-8]-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00$/.test(s)&&Number.isFinite(Date.parse(s));
  const fmtMoney=n=>n.toLocaleString('zh-TW');
  const fmtDate=d=>{const day=new Date(d+'T12:00:00Z');return d.slice(0,4)+'/'+d.slice(5,7)+'/'+d.slice(8,10)+'（'+['日','一','二','三','四','五','六'][day.getUTCDay()]+'）'};
+ const fmtAt=d=>d.replace('T',' ').replace(/:\d\d\+08:00$/,'')+'（台灣時間）';
+ const today=()=>{try{return window.AoerDrawCalendar?.today?.()||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/\//g,'-')}catch(_){return new Date().toISOString().slice(0,10)}};
  const safeCount=v=>Math.max(1,Math.min(30,Math.floor(Number(v)||1)));
- const layer=document.createElement('section');layer.id='springEnvelopeLayer';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','大樂透春節大紅包測試');
- layer.innerHTML=`<div class="spring-shell"><div class="spring-head"><div class="spring-headline"><h2>大樂透春節大紅包</h2><span class="spring-test-tag">測試模式</span></div><button type="button" class="spring-close" data-spring-close aria-label="關閉春節大紅包畫面">×</button></div><div class="spring-scroll" id="springScroll"><div id="springEditor"><div class="spring-notice">2027 年春節加開日已有官方公告，但「春節大紅包」的實際活動日期與實施辦法尚未確認。以下用 2027/02/01～02/20 的大樂透開獎日示範，僅供介面及投注規劃測試，不產生正式購票 QR。</div><div class="spring-tools"><button type="button" data-spring-all>全部勾選</button><button type="button" data-spring-none>全部取消</button><label class="spring-bulk-label">統一注數 <input type="number" id="springBulkCount" min="1" max="30" value="1" inputmode="numeric" aria-label="全部日期統一注數"></label><button type="button" data-spring-apply>套用全部注數</button><label class="spring-same"><input type="checkbox" id="springSameNumbers">所有日期使用相同選號</label></div><div id="springDateGrid" class="spring-date-grid"></div></div><div id="springPreview" hidden><div class="spring-notice">以下為模擬選號。春節紅包屬於大樂透同期加碼，並非另一種需額外付費的彩券；是否舉辦及可購買日期以官方實施辦法為準。本測試不產生正式 QR。</div><div class="spring-preview-actions"><button type="button" data-spring-back>返回日期設定</button><button type="button" data-spring-regenerate>重新產生模擬號碼</button></div><div class="spring-preview-head" id="springPreviewHeadline"></div><div class="spring-preview-list" id="springPreviewList"></div></div></div><div class="spring-total-bar"><div class="spring-total-stat" id="springSummary" aria-live="polite"></div><button type="button" class="spring-main-btn" id="springPreviewButton">模擬選號預覽</button></div></div>`;
+ const sync={attempted:false,ok:false,error:'尚未檢查官方販售資訊',checkedAt:null,feed:null};
+ const state={dates:[...baseDates],selected:new Set(baseDates),counts:Object.fromEntries(baseDates.map(d=>[d,1])),sameNumbers:false,preview:null};
+ const safeOfficialUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'&&x.hostname==='lotto.ctbcbank.com'&&/^\/news\d{7,8}\.htm$/.test(x.pathname)&&!x.search&&!x.hash}catch(_){return false}};
+ function validateSales(data){
+   if(!data||data.schemaVersion!==1||data.year!==2027)throw Error('活動販售檔版本或年份不正確');
+   if(data.status==='pending')return {status:'pending',verified:false};
+   if(data.status!=='verified')throw Error('販售狀態尚未通過確認');
+   if(data.verification!=='official-verified'||!safeOfficialUrl(data.officialRulesUrl))throw Error('沒有符合規格的正式台彩實施辦法來源');
+   if(!goodAt(data.saleStartsAt)||!goodAt(data.saleEndsAt)||Date.parse(data.saleEndsAt)<=Date.parse(data.saleStartsAt))throw Error('官方販售時間未核實');
+   if(!goodAt(data.issuedAt)||Date.parse(data.issuedAt)>Date.now()+86400000)throw Error('公告資料發布時間不正確');
+   if(!Array.isArray(data.draws)||!data.draws.length||data.draws.length>35)throw Error('缺少活動期別及截止時間');
+   const seen=new Set(),draws=[];
+   for(const d of data.draws){
+     if(!d||!goodDate(d.date)||!baseDates.includes(d.date)||seen.has(d.date)||!/^116\d{6}$/.test(String(d.period))||!goodAt(d.salesCloseAt))throw Error('活動日期、期別或截止時間錯誤');
+     const ordinal=Math.round((Date.parse(d.date+'T00:00:00Z')-Date.parse('2027-02-01T00:00:00Z'))/86400000);
+     if(Number(d.period)!==116000010+ordinal||d.salesCloseAt.slice(0,10)!==d.date)throw Error('活動期別或當日截止時間無法核對');
+     if(Date.parse(d.salesCloseAt)<Date.parse(data.saleStartsAt))throw Error('日期販售截止早於開始');
+     seen.add(d.date);draws.push({date:d.date,period:String(d.period),salesCloseAt:d.salesCloseAt});
+   }
+   if(draws.some((d,i)=>i>0&&d.date<=draws[i-1].date))throw Error('活動期別日期順序錯誤');
+   return {status:'verified',verified:true,saleStartsAt:data.saleStartsAt,saleEndsAt:data.saleEndsAt,officialRulesUrl:data.officialRulesUrl,issuedAt:data.issuedAt,draws};
+ }
+ function drawWindow(){
+   const cal=window.AoerDrawCalendar;if(!cal)return [];
+   try{const d=today(),hasToday=sync.feed?.draws?.some(x=>x.date===d&&Date.parse(x.salesCloseAt)>Date.now());const start=hasToday?d:new Date(Date.parse(d+'T00:00:00Z')+86400000).toISOString().slice(0,10);return cal.nextDates('lotto649',start,9)}catch(_){return []}
+ }
+ function mode(){
+   const d=sync.feed;
+   if(!sync.ok||!d?.verified)return 'test';
+   const now=Date.now();
+   if(now<Date.parse(d.saleStartsAt))return 'announced';
+   if(now>=Date.parse(d.saleEndsAt))return 'ended';
+   const can=d.draws.some(x=>Date.parse(x.salesCloseAt)>now&&drawWindow().includes(x.date));
+   return can?'on-sale':'no-eligible';
+ }
+ function eligibleDays(){
+   if(mode()!=='on-sale')return [];
+   const now=Date.now(),windowDays=new Set(drawWindow());
+   return sync.feed.draws.filter(x=>Date.parse(x.salesCloseAt)>now&&windowDays.has(x.date)).map(x=>x.date);
+ }
+ function availableDates(){return eligibleDays()}
+ function days(){return sync.feed?.verified?sync.feed.draws.map(x=>x.date):baseDates}
+ const layer=document.createElement('section');layer.id='springEnvelopeLayer';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','大樂透春節大紅包');
+ layer.innerHTML=`<div class="spring-shell"><div class="spring-head"><div class="spring-headline"><h2>大樂透春節大紅包</h2><span class="spring-test-tag" id="springStatusTag">測試模式</span></div><button type="button" class="spring-close" data-spring-close aria-label="關閉春節大紅包畫面">×</button></div><div class="spring-scroll" id="springScroll"><div id="springEditor"><div class="spring-notice" id="springNotice">已公告加開日期，尚未核實正式販售時間，目前僅可測試。</div><div class="spring-sale-status" id="springSaleStatus" role="status"></div><div class="spring-tools"><button type="button" data-spring-all>全部勾選</button><button type="button" data-spring-none>全部取消</button><label class="spring-bulk-label">統一注數 <input type="number" id="springBulkCount" min="1" max="30" value="1" inputmode="numeric" aria-label="全部日期統一注數"></label><button type="button" data-spring-apply>套用全部注數</button><label class="spring-same"><input type="checkbox" id="springSameNumbers">所有日期使用相同選號</label></div><div id="springDateGrid" class="spring-date-grid"></div></div><div id="springPreview" hidden><div class="spring-notice" id="springPreviewNotice">以下為模擬選號，尚未開放正式購票 QR。</div><div class="spring-preview-actions"><button type="button" data-spring-back>返回日期設定</button><button type="button" data-spring-regenerate>重新選號</button><button type="button" id="springRealQrButton" hidden>製作購票 QR Code</button></div><div class="spring-preview-head" id="springPreviewHeadline"></div><div class="spring-preview-list" id="springPreviewList"></div></div></div><div class="spring-total-bar"><div class="spring-total-stat" id="springSummary" aria-live="polite"></div><button type="button" class="spring-main-btn" id="springPreviewButton">模擬選號預覽</button></div></div>`;
  document.body.appendChild(layer);
- const $=selector=>layer.querySelector(selector);
- const grid=$('#springDateGrid');
+ const $=sel=>layer.querySelector(sel),grid=$('#springDateGrid');
+ let opened=false;
+ function updateSaleStatus(){
+   const m=mode(),f=sync.feed;
+   const tag=$('#springStatusTag'),note=$('#springNotice'),txt=$('#springSaleStatus');
+   tag.textContent=({test:'測試模式',announced:'尚未開始販售','on-sale':'可製作購票 QR','no-eligible':'目前無可預購日期',ended:'活動已結束'})[m];
+   const link=f?.verified?`<a href="${f.officialRulesUrl}" target="_blank" rel="noopener noreferrer">查看正式實施辦法</a>`:`<a href="${OFFICIAL_CALENDAR}" target="_blank" rel="noopener noreferrer">查看已公告加開日期</a>`;
+   if(m==='test')note.textContent='2027 年大樂透春節加開日期已公告，實施辦法及販售時間尚未取得有效確認。本測試不產生正式購票 QR。';
+   else if(m==='announced')note.textContent='官方販售起始時間：'+fmtAt(f.saleStartsAt)+'。目前尚未開賣，僅供選號測試。';
+   else if(m==='on-sale')note.textContent='已核對正式公告及販售時間，僅開放目前預購範圍內、且未逾截止時間的日期。';
+   else if(m==='ended')note.textContent='本年度大紅包活動已結束，僅保留選號預覽。';
+   else note.textContent='目前沒有符合已驗證販售期間及指定預購範圍的日期，暫不製作購票 QR。';
+   txt.innerHTML=`${link}｜${sync.attempted?(sync.ok?'已檢查販售資料':'目前無法確認最新販售資料'):'尚未檢查販售資料'}${f?.verified?'｜公告販售起點 '+fmtAt(f.saleStartsAt):''}`;
+   $('#springPreviewButton').textContent=m==='on-sale'?'預覽選號':'模擬選號預覽';
+   const qr=$('#springRealQrButton');qr.hidden=m!=='on-sale'||!state.preview;
+   $('#springPreviewNotice').textContent=m==='on-sale'?'投注號碼預覽。製作 QR 前會重新檢查目前可預購日期與截止時間；實際是否受理以投注機為準。':'以下為模擬選號。正式販售尚未確認，不產生購票 QR。';
+   syncAvailability();
+ }
  function renderCards(){
-   grid.innerHTML=dates.map(d=>`<article class="spring-date-card ${state.selected.has(d)?'':'spring-unchecked'}" data-spring-day="${d}"><label class="spring-date-check"><input type="checkbox" data-spring-check="${d}" ${state.selected.has(d)?'checked':''}><b>${fmtDate(d)}</b></label><div class="spring-card-bottom"><label class="spring-count-label">注數 <input type="number" min="1" max="30" inputmode="numeric" data-spring-count="${d}" value="${state.counts[d]}" aria-label="${fmtDate(d)}投注注數"></label><span class="spring-price" data-spring-price="${d}">${fmtMoney(state.counts[d]*50)} 元</span></div></article>`).join('');
-   updateSummary();
+   const m=mode(),active=new Set(eligibleDays());
+   grid.innerHTML=state.dates.map(d=>{
+      const enabled=m!=='on-sale'||active.has(d);
+      const frozen=m==='on-sale'&&!enabled;
+      const info=frozen?'<small class="spring-locked-date">尚未開放預購或已截止</small>':'';
+      return `<article class="spring-date-card ${state.selected.has(d)?'':'spring-unchecked'} ${frozen?'spring-date-locked':''}" data-spring-day="${d}"><label class="spring-date-check"><input type="checkbox" data-spring-check="${d}" ${state.selected.has(d)?'checked':''} ${frozen?'disabled':''}><b>${fmtDate(d)}</b></label>${info}<div class="spring-card-bottom"><label class="spring-count-label">注數 <input type="number" min="1" max="30" inputmode="numeric" data-spring-count="${d}" value="${state.counts[d]}" aria-label="${fmtDate(d)}投注注數" ${frozen?'disabled':''}></label><span class="spring-price" data-spring-price="${d}">${fmtMoney(state.counts[d]*50)} 元</span></div></article>`;
+   }).join('');updateSummary();
  }
  function updateSummary(){
-   const n=state.selected.size,units=[...state.selected].reduce((a,d)=>a+state.counts[d],0);
-   $('#springSummary').innerHTML=`已勾選 ${n} 個日期｜共 ${fmtMoney(units)} 注｜合計 <b>${fmtMoney(units*50)} 元</b>`;
+   const chosen=[...state.selected],units=chosen.reduce((a,d)=>a+(state.counts[d]||0),0);
+   $('#springSummary').innerHTML=`已勾選 ${chosen.length} 個日期｜共 ${fmtMoney(units)} 注｜合計 <b>${fmtMoney(units*50)} 元</b>`;
    $('#springPreviewButton').disabled=!units;
  }
- function invalidatePreview(){state.preview=null;}
- function setSelect(all){state.selected=new Set(all?dates:[]);invalidatePreview();renderCards()}
+ function invalidatePreview(){state.preview=null;$('#springRealQrButton').hidden=true}
+ function setSelect(all){state.selected=new Set(all?(mode()==='on-sale'?eligibleDays():state.dates):[]);invalidatePreview();renderCards()}
+ function drawOne(){
+   const nums=Array.from({length:49},(_,i)=>i+1);
+   if(!window.crypto?.getRandomValues)throw Error('目前環境不支援安全亂數選號');
+   for(let i=0;i<6;i++){
+     const max=49-i,buf=new Uint32Array(1),limit=Math.floor(0x100000000/max)*max;let x;
+     do{crypto.getRandomValues(buf);x=buf[0]}while(x>=limit);
+     const j=i+x%max;[nums[i],nums[j]]=[nums[j],nums[i]];
+   }
+   return nums.slice(0,6).sort((a,b)=>a-b);
+ }
  function simulate(){
    if(!state.selected.size)return;
-   const chosen=dates.filter(d=>state.selected.has(d));
-   const drawOne=()=>{
-     const nums=Array.from({length:49},(_,i)=>i+1);
-     if(!window.crypto?.getRandomValues)throw new Error('此環境不支援安全亂數選號');
-     for(let i=0;i<6;i++){
-       const max=49-i,buf=new Uint32Array(1),lim=Math.floor(0x100000000/max)*max;let x;
-       do{crypto.getRandomValues(buf);x=buf[0]}while(x>=lim);
-       const j=i+x%max;[nums[i],nums[j]]=[nums[j],nums[i]];
-     }
-     return nums.slice(0,6).sort((a,b)=>a-b);
-   };
+   if(mode()==='on-sale'&&[...state.selected].some(d=>!eligibleDays().includes(d)))throw Error('有日期已不在可預購範圍，請重新勾選。');
+   const chosen=state.dates.filter(d=>state.selected.has(d));
    const max=state.sameNumbers?Math.max(...chosen.map(d=>state.counts[d])):0;
    const common=state.sameNumbers?Array.from({length:max},drawOne):null;
    state.preview=chosen.map(d=>({date:d,rows:state.sameNumbers?common.slice(0,state.counts[d]).map(x=>[...x]):Array.from({length:state.counts[d]},drawOne)}));
-   $('#springPreviewHeadline').textContent=`${chosen.length} 個日期｜${state.sameNumbers?'各日期沿用相同投注號碼':'各日期獨立產生選號'}`;
+   $('#springPreviewHeadline').textContent=`${chosen.length} 個日期｜${state.sameNumbers?'所有日期沿用相同號碼':'各日期分別產生選號'}`;
    $('#springPreviewList').innerHTML=state.preview.map(item=>`<section class="spring-preview-date"><div class="spring-preview-date-title">${fmtDate(item.date)}｜${item.rows.length} 注｜${fmtMoney(item.rows.length*50)} 元</div>${item.rows.map((nums,i)=>`<div class="spring-preview-line"><strong>第 ${i+1} 注</strong>${nums.map(n=>String(n).padStart(2,'0')).join('、')}</div>`).join('')}</section>`).join('');
-   $('#springEditor').hidden=true;$('#springPreview').hidden=false;$('#springPreviewButton').hidden=true;$('#springScroll').scrollTop=0;
+   $('#springEditor').hidden=true;$('#springPreview').hidden=false;$('#springPreviewButton').hidden=true;$('#springScroll').scrollTop=0;updateSaleStatus();
  }
- function editor(){ $('#springPreview').hidden=true;$('#springEditor').hidden=false;$('#springPreviewButton').hidden=false;$('#springScroll').scrollTop=0; updateSummary(); }
+ function editor(){$('#springPreview').hidden=true;$('#springEditor').hidden=false;$('#springPreviewButton').hidden=false;$('#springScroll').scrollTop=0;updateSummary();updateSaleStatus()}
  function open(){
-   if(!openAllowed())return;
-   state.selected=new Set(dates);state.counts=Object.fromEntries(dates.map(d=>[d,1]));state.sameNumbers=false;invalidatePreview();
-   $('#springSameNumbers').checked=false;$('#springBulkCount').value='1';editor();renderCards();layer.hidden=false;document.body.classList.add('spring-envelope-open');$('.spring-close').focus();
+   if(!TEST_MODE&&mode()!=='on-sale')return;
+   opened=true;state.dates=days();state.counts=Object.fromEntries(state.dates.map(d=>[d,1]));state.selected=new Set(mode()==='on-sale'?eligibleDays():state.dates);
+   state.sameNumbers=false;invalidatePreview();$('#springSameNumbers').checked=false;$('#springBulkCount').value='1';editor();renderCards();layer.hidden=false;document.body.classList.add('spring-envelope-open');updateSaleStatus();$('.spring-close').focus();
  }
- function close(){layer.hidden=true;document.body.classList.remove('spring-envelope-open');}
- // Catch both desktop package buttons and mobile package shortcut before their original handlers.
- document.addEventListener('click',event=>{
-   const trigger=event.target.closest('[data-spring-entry]');if(!trigger)return;
-   event.preventDefault();event.stopImmediatePropagation();if(!trigger.disabled)open();
- },true);
+ function close(){opened=false;layer.hidden=true;document.body.classList.remove('spring-envelope-open')}
+ function syncAvailability(){document.querySelectorAll('[data-spring-entry]').forEach(b=>{b.disabled=!TEST_MODE&&mode()!=='on-sale';b.title=mode()==='on-sale'?'春節大紅包｜已核對販售資訊':'春節大紅包｜測試模式（尚未確認開賣）';});}
+ function status(){return {mode:mode(),verified:!!sync.ok&&!!sync.feed?.verified,syncedThisOpen:!!sync.ok,availableDates:availableDates(),saleStartsAt:sync.feed?.saleStartsAt||null,saleEndsAt:sync.feed?.saleEndsAt||null,officialRulesUrl:sync.feed?.officialRulesUrl||null,lastCheckedAt:sync.checkedAt,error:sync.error};}
+ async function refresh(){
+   sync.attempted=true;sync.checkedAt=new Date().toISOString();sync.ok=false;sync.feed=null;
+   try{
+     const timeout=new AbortController(),tid=setTimeout(()=>timeout.abort(),9000);let response;
+     try{response=await fetch(FEED_URL,{method:'GET',cache:'no-store',credentials:'omit',signal:timeout.signal,headers:{Accept:'application/json'}})}finally{clearTimeout(tid)}
+     if(!response.ok)throw Error('販售資訊尚未發布（HTTP '+response.status+'）');
+     const raw=await response.text();if(raw.length>24000)throw Error('活動資訊檔超過容量限制');
+     sync.feed=validateSales(JSON.parse(raw));sync.ok=true;sync.error='';
+   }catch(err){sync.error=String(err?.message||err)}
+   if(opened){const nowDates=days();if(nowDates.join('|')!==state.dates.join('|')){state.dates=nowDates;state.selected=new Set(mode()==='on-sale'?eligibleDays():state.dates);state.counts=Object.fromEntries(state.dates.map(d=>[d,state.counts[d]||1]));invalidatePreview();renderCards();}else if(mode()==='on-sale'){
+     const keep=new Set(eligibleDays());if([...state.selected].some(d=>!keep.has(d))){state.selected=new Set([...state.selected].filter(d=>keep.has(d)));invalidatePreview();renderCards();}
+   }updateSaleStatus();}
+   else syncAvailability();return status();
+ }
+ document.addEventListener('click',event=>{const trigger=event.target.closest('[data-spring-entry]');if(!trigger)return;event.preventDefault();event.stopImmediatePropagation();if(!trigger.disabled)open()},true);
  layer.addEventListener('click',event=>{
    if(event.target===layer||event.target.closest('[data-spring-close]')){close();return}
    if(event.target.closest('[data-spring-all]')){setSelect(true);return}
    if(event.target.closest('[data-spring-none]')){setSelect(false);return}
-   if(event.target.closest('[data-spring-apply]')){const n=safeCount($('#springBulkCount').value);$('#springBulkCount').value=n;for(const d of dates)state.counts[d]=n;invalidatePreview();renderCards();return}
+   if(event.target.closest('[data-spring-apply]')){const n=safeCount($('#springBulkCount').value);$('#springBulkCount').value=n;for(const d of state.dates)state.counts[d]=n;invalidatePreview();renderCards();return}
    if(event.target.closest('[data-spring-back]')){editor();return}
-   if(event.target.closest('[data-spring-regenerate]')){simulate();return}
-   if(event.target.closest('#springPreviewButton')){try{simulate()}catch(e){alert('測試選號失敗：'+String(e.message||e))}}
+   if(event.target.closest('[data-spring-regenerate]')){try{simulate()}catch(e){alert(String(e.message||e))}return}
+   if(event.target.closest('#springPreviewButton')){try{simulate()}catch(e){alert('選號失敗：'+String(e.message||e))}return}
+   if(event.target.closest('#springRealQrButton')){
+      if(mode()!=='on-sale'||!state.preview?.length){alert('目前不是已驗證的販售期間。');return}
+      try{const result=window.__aoerSpringBuildQr(state.preview);close();return result}catch(e){alert('無法製作購票 QR：'+String(e.message||e));return}
+   }
  });
  grid.addEventListener('change',event=>{
    const check=event.target.closest('[data-spring-check]');
    if(check){if(check.checked)state.selected.add(check.dataset.springCheck);else state.selected.delete(check.dataset.springCheck);check.closest('.spring-date-card').classList.toggle('spring-unchecked',!check.checked);invalidatePreview();updateSummary();return}
    const count=event.target.closest('[data-spring-count]');
-   if(count){const d=count.dataset.springCount,n=safeCount(count.value);count.value=n;state.counts[d]=n;count.closest('.spring-date-card').querySelector('[data-spring-price]').textContent=fmtMoney(n*50)+' 元';invalidatePreview();updateSummary();}
+   if(count){const d=count.dataset.springCount,n=safeCount(count.value);count.value=n;state.counts[d]=n;count.closest('.spring-date-card').querySelector('[data-spring-price]').textContent=fmtMoney(n*50)+' 元';invalidatePreview();updateSummary()}
  });
- $('#springSameNumbers').addEventListener('change',event=>{state.sameNumbers=!!event.target.checked;invalidatePreview();});
- layer.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();}});
- function syncAvailability(){document.querySelectorAll('[data-spring-entry]').forEach(b=>{b.disabled=!openAllowed();b.title=openAllowed()?'春節大紅包日期測試':'目前沒有可參加的春節大紅包活動';});}
+ $('#springSameNumbers').addEventListener('change',event=>{state.sameNumbers=!!event.target.checked;invalidatePreview()});
+ layer.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close()}});
+ window.AoerSpringEnvelopeTest=Object.freeze({open,close,simulate,refresh,status,dates:[...baseDates],state:()=>({days:[...state.selected],counts:{...state.counts},sameNumbers:state.sameNumbers,preview:state.preview?JSON.parse(JSON.stringify(state.preview)):null}),testMode:TEST_MODE,validateSales});
  syncAvailability();renderCards();
- window.AoerSpringEnvelopeTest=Object.freeze({open,close,simulate,dates:[...dates],state:()=>({days:[...state.selected],counts:{...state.counts},sameNumbers:state.sameNumbers,preview:state.preview?JSON.parse(JSON.stringify(state.preview)):null}),testMode:TEST_MODE,officialConfirmed:CAMPAIGN.confirmed});
+ // Only check the campaign feed when the app opens. No background or polling.
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{void refresh()},{once:true});else void refresh();
 })();
 </script>
 </body>
