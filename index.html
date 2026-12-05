@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>奧爾樂透選號｜V14-CN 歷史獎號開啟時同步</title>
+<title>奧爾樂透選號｜V14-CO 歷史獎號開啟時同步</title>
 <style>
 :root{--blue:#165DFF;--blue2:#0B3B9E;--yellow:#FFD54A;--red:#D93025;--bg:#F6F8FC;--card:#fff;--text:#172033;--muted:#667085;--line:#E3E8F0;--green:#1A7F37}
 *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);padding-bottom:92px}
@@ -2334,6 +2334,7 @@ html[data-ui-theme="charcoal"] #combo39Multiplier:focus-visible {
 <button data-mobile-combo="539" type="button">今彩539全餐<span>400元</span></button>
 <button data-mobile-combo="power" type="button">威力彩全餐<span>800元</span></button>
 <button data-mobile-combo="power-super" type="button">威力彩超級全餐<span>5,600元</span></button>
+<button class="spring-combo-entry" data-mobile-combo="spring" data-spring-entry type="button">大樂透春節大紅包<span>測試模式</span></button>
 <p aria-live="polite" id="mobileComboError" role="alert"></p>
 </section>
 <div aria-label="選擇投注類型" class="mobile-play-categories" id="mobilePlayCategories" role="tablist">
@@ -2361,6 +2362,7 @@ html[data-ui-theme="charcoal"] #combo39Multiplier:focus-visible {
 <button class="combo-play-card" data-combo-play="539" type="button"><span>今彩539全餐</span><span class="combo-meal-price">400元</span></button>
 <button class="combo-play-card" data-combo-play="power" type="button"><span>威力彩全餐</span><span class="combo-meal-price">800元</span></button>
 <button class="combo-play-card" data-combo-play="power-super" type="button"><span>威力彩超級全餐</span><span class="combo-meal-price">5,600元</span></button>
+<button class="combo-play-card spring-combo-entry" data-combo-play="spring" data-spring-entry type="button"><span>大樂透春節大紅包</span><span class="combo-meal-price">測試模式</span></button>
 </div>
 <div aria-live="polite" class="combo-play-status" id="comboPlayStatus">請選擇一種套餐玩法，自動產生投注組合。</div>
 <div class="combo-output" id="comboOutput"></div>
@@ -11589,5 +11591,152 @@ html[data-ui-theme="charcoal"] #lottoMachine .ci-convenience-special select opti
 html[data-ui-theme="charcoal"] #lottoMachine .ci-convenience-special label{color:#eff3f6!important}
 @media(max-width:600px){#lottoMachine .ci-convenience-special label{flex:1 1 45%!important}}
 </style>
+
+<style id="v14-co-spring-envelope-style">
+/* Spring Envelope: standalone test planning flow, no wager-valid QR. */
+.spring-combo-entry{border-color:#e9b86d!important;background:linear-gradient(135deg,#fff8ea,#fff0cf)!important;color:#7e4a0c!important}
+.spring-combo-entry .combo-meal-price{color:#9a590e!important}
+.spring-combo-entry:disabled{opacity:.46!important;filter:grayscale(.55);cursor:not-allowed}
+#springEnvelopeLayer[hidden]{display:none!important}
+body.spring-envelope-open{overflow:hidden!important}
+#springEnvelopeLayer{--spring-text:#263849;--spring-bg:#fffaf1;--spring-surface:#fff;--spring-line:#decda9;--spring-muted:#607082;position:fixed;inset:0;z-index:25000;background:rgba(22,28,36,.72);display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:12px;overflow:hidden;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--spring-text)}
+#springEnvelopeLayer *{box-sizing:border-box}
+#springEnvelopeLayer .spring-shell{width:min(100%,1100px);height:min(95dvh,980px);height:min(95vh,980px);min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--spring-bg);border-radius:19px;border:1px solid var(--spring-line);box-shadow:0 20px 60px #0005}
+@supports(height:100dvh){#springEnvelopeLayer .spring-shell{height:min(95dvh,980px)}}
+#springEnvelopeLayer .spring-head{padding:16px 20px;border-bottom:1px solid var(--spring-line);display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--spring-surface)}
+#springEnvelopeLayer .spring-headline{min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#springEnvelopeLayer h2{margin:0;font-size:21px;line-height:1.3;color:var(--spring-text)}
+#springEnvelopeLayer .spring-test-tag{background:#f8dda6;color:#75450b;padding:4px 8px;border-radius:40px;font-size:12px;font-weight:900;white-space:nowrap}
+#springEnvelopeLayer button{font:inherit;cursor:pointer;color:inherit}
+#springEnvelopeLayer button:disabled{opacity:.46;cursor:not-allowed}
+#springEnvelopeLayer .spring-close{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:transparent;border:1px solid var(--spring-line);border-radius:12px;font-size:23px;font-weight:900}
+#springEnvelopeLayer .spring-scroll{overflow-y:auto;overscroll-behavior:contain;padding:17px 19px 26px;flex:1;min-height:0}
+#springEnvelopeLayer .spring-notice{background:#fff0d9;color:#76521c;border-left:4px solid #e3a650;border-radius:9px;padding:10px 12px;margin:0 0 15px;font-size:13px;line-height:1.65}
+#springEnvelopeLayer .spring-tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:14px;padding:12px;background:var(--spring-surface);border:1px solid var(--spring-line);border-radius:12px}
+#springEnvelopeLayer .spring-tools button,#springEnvelopeLayer .spring-preview-actions button{min-height:43px;padding:8px 14px;background:#f6f8fc;border:1px solid #b6c5d2;border-radius:10px;font-size:14px;font-weight:850}
+#springEnvelopeLayer .spring-tools input[type=number]{height:43px;width:72px;min-width:60px;padding:5px 8px;border:1px solid #b2c2d1;border-radius:10px;background:var(--spring-surface);color:var(--spring-text);font-weight:800;font-size:17px}
+#springEnvelopeLayer .spring-bulk-label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:850;flex-wrap:wrap}
+#springEnvelopeLayer .spring-same{display:flex;align-items:center;gap:9px;min-height:43px;font-size:14px;font-weight:850;cursor:pointer;margin-left:auto}
+#springEnvelopeLayer input[type=checkbox]{accent-color:#1d6dbd;width:20px;height:20px;flex:0 0 20px;cursor:pointer}
+#springEnvelopeLayer .spring-date-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#springEnvelopeLayer .spring-date-card{min-width:0;border:1.5px solid var(--spring-line);border-radius:13px;padding:14px;background:var(--spring-surface);display:grid;gap:12px;transition:border-color .12s,opacity .12s}
+#springEnvelopeLayer .spring-date-card:has(input[type=checkbox]:checked){border-color:#3c83c5;box-shadow:inset 0 0 0 1px #3c83c5}
+#springEnvelopeLayer .spring-date-card.spring-unchecked{opacity:.56}
+#springEnvelopeLayer .spring-date-check{display:flex;gap:9px;align-items:center;min-width:0;cursor:pointer}
+#springEnvelopeLayer .spring-date-check b{font-size:17px;white-space:nowrap;color:var(--spring-text)}
+#springEnvelopeLayer .spring-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#springEnvelopeLayer .spring-count-label{font-size:13px;font-weight:800;color:var(--spring-muted);display:flex;align-items:center;gap:6px}
+#springEnvelopeLayer .spring-count-label input{width:62px;height:39px;min-width:0;padding:5px 6px;border:1px solid #bbc9d8;border-radius:9px;text-align:center;background:var(--spring-surface);color:var(--spring-text);font-weight:900;font-size:16px}
+#springEnvelopeLayer .spring-price{font-size:16px;font-weight:900;color:#c36929;white-space:nowrap}
+#springEnvelopeLayer .spring-total-bar{padding:12px 19px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--spring-line);background:var(--spring-surface);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#springEnvelopeLayer .spring-total-stat{font-size:14px;color:var(--spring-text);font-weight:850;line-height:1.8}
+#springEnvelopeLayer .spring-total-stat b{font-size:21px;color:#bd6425}
+#springEnvelopeLayer .spring-main-btn{background:#2b72c2!important;color:white!important;border:1px solid #1c62b2!important;border-radius:11px!important;padding:11px 16px!important;min-height:45px;font-size:15px!important;font-weight:900!important}
+#springEnvelopeLayer .spring-preview-head{font-size:15px;font-weight:850;margin-bottom:10px}
+#springEnvelopeLayer .spring-preview-list{display:grid;gap:11px}
+#springEnvelopeLayer .spring-preview-date{background:var(--spring-surface);border:1px solid var(--spring-line);border-radius:12px;padding:12px 14px}
+#springEnvelopeLayer .spring-preview-date-title{font-weight:900;margin:0 0 9px;font-size:16px}
+#springEnvelopeLayer .spring-preview-line{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+#springEnvelopeLayer .spring-preview-line strong{display:inline-block;margin-right:7px}
+#springEnvelopeLayer .spring-preview-actions{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+#springEnvelopeLayer button:focus-visible,#springEnvelopeLayer input:focus-visible{outline:3px solid #65a8ef;outline-offset:2px}
+html[data-ui-theme="charcoal"] #springEnvelopeLayer,body[data-ui-theme="charcoal"] #springEnvelopeLayer{--spring-text:#f3f7fb;--spring-bg:#2f414b;--spring-surface:#3b4d59;--spring-line:#667985;--spring-muted:#c6d3dc}
+html[data-ui-theme="charcoal"] #springEnvelopeLayer .spring-notice,body[data-ui-theme="charcoal"] #springEnvelopeLayer .spring-notice{background:#5a4c32;color:#ffe2a4;border-left-color:#e8b65a}
+html[data-ui-theme="charcoal"] #springEnvelopeLayer .spring-tools button,html[data-ui-theme="charcoal"] #springEnvelopeLayer .spring-preview-actions button{background:#4b5d68;border-color:#718491;color:#f3f7fb}
+html[data-ui-theme="charcoal"] #springEnvelopeLayer .spring-price,html[data-ui-theme="charcoal"] #springEnvelopeLayer .spring-total-stat b{color:#ffb783}
+html[data-ui-theme="charcoal"] .spring-combo-entry{background:#4d4640!important;color:#ffe0aa!important;border-color:#bb9460!important}
+@media(max-width:900px){#springEnvelopeLayer .spring-date-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#springEnvelopeLayer{padding:0}#springEnvelopeLayer .spring-shell{width:100%;height:100dvh;max-height:none;border-radius:0;border:0}#springEnvelopeLayer .spring-head{padding:12px 13px}#springEnvelopeLayer h2{font-size:19px}#springEnvelopeLayer .spring-scroll{padding:11px 12px 16px}#springEnvelopeLayer .spring-date-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#springEnvelopeLayer .spring-date-card{padding:10px;gap:9px}#springEnvelopeLayer .spring-date-check b{font-size:14px}#springEnvelopeLayer .spring-card-bottom{gap:7px}#springEnvelopeLayer .spring-count-label{font-size:12px}#springEnvelopeLayer .spring-count-label input{width:55px;height:38px}#springEnvelopeLayer .spring-price{font-size:14px}#springEnvelopeLayer .spring-tools{gap:7px;padding:9px}#springEnvelopeLayer .spring-tools button{min-height:40px;padding:7px 10px}#springEnvelopeLayer .spring-same{margin-left:0;flex-basis:100%}#springEnvelopeLayer .spring-total-bar{padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}#springEnvelopeLayer .spring-total-stat b{font-size:19px}}
+@media(max-width:360px){#springEnvelopeLayer .spring-date-grid{grid-template-columns:1fr}#springEnvelopeLayer .spring-date-check b{font-size:16px}}
+</style>
+
+<script id="v14-co-spring-envelope-interaction">
+(function(){'use strict';
+ // Testing is explicitly open. Production requires a separately confirmed campaign.
+ const TEST_MODE=true;
+ const CAMPAIGN={confirmed:false,name:'大樂透春節大紅包',start:'2027-02-01',end:'2027-02-20'};
+ const EXTRA_DATES=new Set(['2027-02-01','2027-02-03','2027-02-04','2027-02-06','2027-02-07','2027-02-08','2027-02-10','2027-02-11','2027-02-13','2027-02-14','2027-02-15','2027-02-17','2027-02-18','2027-02-20']);
+ const iso=d=>d.toISOString().slice(0,10);
+ const dates=[];
+ for(let t=new Date(CAMPAIGN.start+'T12:00:00Z');iso(t)<=CAMPAIGN.end;t=new Date(t.getTime()+86400000)){
+   const weekday=t.getUTCDay(),day=iso(t);
+   if(weekday===2||weekday===5||EXTRA_DATES.has(day))dates.push(day);
+ }
+ const today=()=>{try{return window.AoerDrawCalendar?.today?.()||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/\//g,'-')}catch(_){return new Date().toISOString().slice(0,10)}};
+ const openAllowed=()=>TEST_MODE||(CAMPAIGN.confirmed&&dates.some(d=>d>=today()));
+ const state={selected:new Set(dates),counts:Object.fromEntries(dates.map(d=>[d,1])),sameNumbers:false,preview:null};
+ const fmtMoney=n=>n.toLocaleString('zh-TW');
+ const fmtDate=d=>{const day=new Date(d+'T12:00:00Z');return d.slice(0,4)+'/'+d.slice(5,7)+'/'+d.slice(8,10)+'（'+['日','一','二','三','四','五','六'][day.getUTCDay()]+'）'};
+ const safeCount=v=>Math.max(1,Math.min(30,Math.floor(Number(v)||1)));
+ const layer=document.createElement('section');layer.id='springEnvelopeLayer';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','大樂透春節大紅包測試');
+ layer.innerHTML=`<div class="spring-shell"><div class="spring-head"><div class="spring-headline"><h2>大樂透春節大紅包</h2><span class="spring-test-tag">測試模式</span></div><button type="button" class="spring-close" data-spring-close aria-label="關閉春節大紅包畫面">×</button></div><div class="spring-scroll" id="springScroll"><div id="springEditor"><div class="spring-notice">2027 年春節加開日已有官方公告，但「春節大紅包」的實際活動日期與實施辦法尚未確認。以下用 2027/02/01～02/20 的大樂透開獎日示範，僅供介面及投注規劃測試，不產生正式購票 QR。</div><div class="spring-tools"><button type="button" data-spring-all>全部勾選</button><button type="button" data-spring-none>全部取消</button><label class="spring-bulk-label">統一注數 <input type="number" id="springBulkCount" min="1" max="30" value="1" inputmode="numeric" aria-label="全部日期統一注數"></label><button type="button" data-spring-apply>套用全部注數</button><label class="spring-same"><input type="checkbox" id="springSameNumbers">所有日期使用相同選號</label></div><div id="springDateGrid" class="spring-date-grid"></div></div><div id="springPreview" hidden><div class="spring-notice">以下為模擬選號。春節紅包屬於大樂透同期加碼，並非另一種需額外付費的彩券；是否舉辦及可購買日期以官方實施辦法為準。本測試不產生正式 QR。</div><div class="spring-preview-actions"><button type="button" data-spring-back>返回日期設定</button><button type="button" data-spring-regenerate>重新產生模擬號碼</button></div><div class="spring-preview-head" id="springPreviewHeadline"></div><div class="spring-preview-list" id="springPreviewList"></div></div></div><div class="spring-total-bar"><div class="spring-total-stat" id="springSummary" aria-live="polite"></div><button type="button" class="spring-main-btn" id="springPreviewButton">模擬選號預覽</button></div></div>`;
+ document.body.appendChild(layer);
+ const $=selector=>layer.querySelector(selector);
+ const grid=$('#springDateGrid');
+ function renderCards(){
+   grid.innerHTML=dates.map(d=>`<article class="spring-date-card ${state.selected.has(d)?'':'spring-unchecked'}" data-spring-day="${d}"><label class="spring-date-check"><input type="checkbox" data-spring-check="${d}" ${state.selected.has(d)?'checked':''}><b>${fmtDate(d)}</b></label><div class="spring-card-bottom"><label class="spring-count-label">注數 <input type="number" min="1" max="30" inputmode="numeric" data-spring-count="${d}" value="${state.counts[d]}" aria-label="${fmtDate(d)}投注注數"></label><span class="spring-price" data-spring-price="${d}">${fmtMoney(state.counts[d]*50)} 元</span></div></article>`).join('');
+   updateSummary();
+ }
+ function updateSummary(){
+   const n=state.selected.size,units=[...state.selected].reduce((a,d)=>a+state.counts[d],0);
+   $('#springSummary').innerHTML=`已勾選 ${n} 個日期｜共 ${fmtMoney(units)} 注｜合計 <b>${fmtMoney(units*50)} 元</b>`;
+   $('#springPreviewButton').disabled=!units;
+ }
+ function invalidatePreview(){state.preview=null;}
+ function setSelect(all){state.selected=new Set(all?dates:[]);invalidatePreview();renderCards()}
+ function simulate(){
+   if(!state.selected.size)return;
+   const chosen=dates.filter(d=>state.selected.has(d));
+   const drawOne=()=>{
+     const nums=Array.from({length:49},(_,i)=>i+1);
+     if(!window.crypto?.getRandomValues)throw new Error('此環境不支援安全亂數選號');
+     for(let i=0;i<6;i++){
+       const max=49-i,buf=new Uint32Array(1),lim=Math.floor(0x100000000/max)*max;let x;
+       do{crypto.getRandomValues(buf);x=buf[0]}while(x>=lim);
+       const j=i+x%max;[nums[i],nums[j]]=[nums[j],nums[i]];
+     }
+     return nums.slice(0,6).sort((a,b)=>a-b);
+   };
+   const max=state.sameNumbers?Math.max(...chosen.map(d=>state.counts[d])):0;
+   const common=state.sameNumbers?Array.from({length:max},drawOne):null;
+   state.preview=chosen.map(d=>({date:d,rows:state.sameNumbers?common.slice(0,state.counts[d]).map(x=>[...x]):Array.from({length:state.counts[d]},drawOne)}));
+   $('#springPreviewHeadline').textContent=`${chosen.length} 個日期｜${state.sameNumbers?'各日期沿用相同投注號碼':'各日期獨立產生選號'}`;
+   $('#springPreviewList').innerHTML=state.preview.map(item=>`<section class="spring-preview-date"><div class="spring-preview-date-title">${fmtDate(item.date)}｜${item.rows.length} 注｜${fmtMoney(item.rows.length*50)} 元</div>${item.rows.map((nums,i)=>`<div class="spring-preview-line"><strong>第 ${i+1} 注</strong>${nums.map(n=>String(n).padStart(2,'0')).join('、')}</div>`).join('')}</section>`).join('');
+   $('#springEditor').hidden=true;$('#springPreview').hidden=false;$('#springPreviewButton').hidden=true;$('#springScroll').scrollTop=0;
+ }
+ function editor(){ $('#springPreview').hidden=true;$('#springEditor').hidden=false;$('#springPreviewButton').hidden=false;$('#springScroll').scrollTop=0; updateSummary(); }
+ function open(){
+   if(!openAllowed())return;
+   state.selected=new Set(dates);state.counts=Object.fromEntries(dates.map(d=>[d,1]));state.sameNumbers=false;invalidatePreview();
+   $('#springSameNumbers').checked=false;$('#springBulkCount').value='1';editor();renderCards();layer.hidden=false;document.body.classList.add('spring-envelope-open');$('.spring-close').focus();
+ }
+ function close(){layer.hidden=true;document.body.classList.remove('spring-envelope-open');}
+ // Catch both desktop package buttons and mobile package shortcut before their original handlers.
+ document.addEventListener('click',event=>{
+   const trigger=event.target.closest('[data-spring-entry]');if(!trigger)return;
+   event.preventDefault();event.stopImmediatePropagation();if(!trigger.disabled)open();
+ },true);
+ layer.addEventListener('click',event=>{
+   if(event.target===layer||event.target.closest('[data-spring-close]')){close();return}
+   if(event.target.closest('[data-spring-all]')){setSelect(true);return}
+   if(event.target.closest('[data-spring-none]')){setSelect(false);return}
+   if(event.target.closest('[data-spring-apply]')){const n=safeCount($('#springBulkCount').value);$('#springBulkCount').value=n;for(const d of dates)state.counts[d]=n;invalidatePreview();renderCards();return}
+   if(event.target.closest('[data-spring-back]')){editor();return}
+   if(event.target.closest('[data-spring-regenerate]')){simulate();return}
+   if(event.target.closest('#springPreviewButton')){try{simulate()}catch(e){alert('測試選號失敗：'+String(e.message||e))}}
+ });
+ grid.addEventListener('change',event=>{
+   const check=event.target.closest('[data-spring-check]');
+   if(check){if(check.checked)state.selected.add(check.dataset.springCheck);else state.selected.delete(check.dataset.springCheck);check.closest('.spring-date-card').classList.toggle('spring-unchecked',!check.checked);invalidatePreview();updateSummary();return}
+   const count=event.target.closest('[data-spring-count]');
+   if(count){const d=count.dataset.springCount,n=safeCount(count.value);count.value=n;state.counts[d]=n;count.closest('.spring-date-card').querySelector('[data-spring-price]').textContent=fmtMoney(n*50)+' 元';invalidatePreview();updateSummary();}
+ });
+ $('#springSameNumbers').addEventListener('change',event=>{state.sameNumbers=!!event.target.checked;invalidatePreview();});
+ layer.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();}});
+ function syncAvailability(){document.querySelectorAll('[data-spring-entry]').forEach(b=>{b.disabled=!openAllowed();b.title=openAllowed()?'春節大紅包日期測試':'目前沒有可參加的春節大紅包活動';});}
+ syncAvailability();renderCards();
+ window.AoerSpringEnvelopeTest=Object.freeze({open,close,simulate,dates:[...dates],state:()=>({days:[...state.selected],counts:{...state.counts},sameNumbers:state.sameNumbers,preview:state.preview?JSON.parse(JSON.stringify(state.preview)):null}),testMode:TEST_MODE,officialConfirmed:CAMPAIGN.confirmed});
+})();
+</script>
 </body>
 </html>
