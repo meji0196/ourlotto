@@ -11865,7 +11865,7 @@ html[data-ui-theme="charcoal"] .spring-combo-entry{background:#4d4640!important;
 })();
 </script>
 
-<!-- V14-CS: Contextual play guides. No lottery odds or QR encoding logic changed. -->
+<!-- V14-CV: Help button aligned with smart-pick row; selected-play pages only. No lottery odds or QR encoding logic changed. -->
 <div id="crGuideOverlay" class="cr-guide-overlay" hidden>
   <section class="cr-guide-sheet" role="dialog" aria-modal="true" aria-labelledby="crGuideTitle" aria-describedby="crGuideIntro" tabindex="-1">
     <div class="cr-guide-head">
@@ -11879,22 +11879,25 @@ html[data-ui-theme="charcoal"] .spring-combo-entry{background:#4d4640!important;
   </section>
 </div>
 <style id="v14cr-context-play-guide-style">
-.cr-help-dot{appearance:none;box-sizing:border-box;width:29px;height:29px;min-width:29px;min-height:29px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1.5px solid #7b93b2;border-radius:50%;font-weight:900;font-size:17px;line-height:1;background:#fff;color:#275d9d;cursor:pointer;box-shadow:0 1px 3px rgba(20,45,80,.12);vertical-align:middle;touch-action:manipulation}
+.cr-help-dot{appearance:none;box-sizing:border-box;width:23px;height:23px;min-width:23px;min-height:23px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1.5px solid #7b93b2;border-radius:50%;font-weight:900;font-size:14px;line-height:1;background:#fff;color:#275d9d;cursor:pointer;box-shadow:0 1px 3px rgba(20,45,80,.12);vertical-align:middle;touch-action:manipulation}
 .cr-help-dot:hover,.cr-help-dot:focus-visible{background:#e8f2ff;border-color:#3a7ecd;outline-offset:3px}
 .cr-help-dot[hidden]{display:none!important}
-.cr-desktop-guide-heading{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:3px 4px 7px;color:#556274;font-size:13px;font-weight:800}
-#crMobileGuideHelp{display:none}
+/* The help button is part of the smart-pick toolbar, not the page step bar. */
+.cr-desktop-guide-heading{display:none!important}
+#crMobileGuideHelp,#crDesktopGuideHelp{display:none!important}
+#aqWeightPanel .aq-weight-label{order:0;flex:0 1 auto}
+#aqWeightPanel #aqWeightHint{order:2;flex-basis:100%}
+#aqWeightPanel #aqBingoData{order:3}
+#aqWeightPanel .cr-help-dot{order:1;margin-left:auto!important;align-self:center;flex-shrink:0;position:relative!important;inset:auto!important;float:none!important;z-index:2;padding:0!important}
+@media(min-width:601px){
+  #aqWeightPanel #crDesktopGuideHelp:not([hidden]){display:inline-flex!important;width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;font-size:14px!important}
+}
 @media(max-width:600px){
- .cr-desktop-guide-heading{display:none!important}
- #mobileStepNav{position:sticky!important}
- /* The guide belongs below the selected-game / current-play summary card, not the step navigator. */
- body[data-mobile-stage="plays"] #mobileFlowHeader,body[data-mobile-stage="numbers"] #mobileFlowHeader{margin-bottom:53px!important}
- body[data-mobile-stage="plays"] #crMobileGuideHelp,body[data-mobile-stage="numbers"] #crMobileGuideHelp{
-   display:inline-flex!important;position:absolute!important;z-index:20;
-   right:35px!important;bottom:-45px!important;left:auto!important;top:auto!important;
-   width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
-   padding:0!important;font-size:19px!important;box-shadow:0 1px 4px rgba(20,45,80,.14)!important;
- }
+  #mobileStepNav{position:sticky!important}
+  body[data-mobile-stage="numbers"] #aqWeightPanel #crMobileGuideHelp:not([hidden]){
+    display:inline-flex!important;width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;
+    font-size:16px!important;box-shadow:0 1px 4px rgba(20,45,80,.14)!important
+  }
 }
 .cr-guide-overlay[hidden]{display:none!important}
 .cr-guide-overlay{position:fixed!important;inset:0!important;z-index:150000!important;display:flex!important;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(16,29,44,.65);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -11932,6 +11935,8 @@ html[data-ui-theme="charcoal"] .cr-guide-note{background:#374b53;color:#f3e8bd;b
  const mobileHelp=document.getElementById('crMobileGuideHelp');
  const desktopHelp=document.getElementById('crDesktopGuideHelp');
  if(!root||!overlay||!mobileHelp||!desktopHelp)return;
+ const smartControlRow=document.getElementById('aqWeightPanel');
+ if(smartControlRow){smartControlRow.append(mobileHelp,desktopHelp)}
  const labelByGame={lotto649:'大樂透','539':'今彩539',power:'威力彩','39combo':'39樂合彩','49combo':'49樂合彩','3star':'3星彩','4star':'4星彩',bingo:'BINGO',combo:'套餐'};
  const content={
    generalModeBtn:{title:'一般選號',intro:'自行選擇號碼，或使用快選產生號碼，再製作投注 QR。',steps:['在號碼區點選希望投注的號碼；不想手動選號也可以按「快選」。','需要多注時，使用投注分頁逐注選號。','確認注數、倍數與期數後，選擇「製作 QR」。'],note:'不同彩種有不同的號碼數、投注倍數及選號規則。'},
@@ -11948,7 +11953,7 @@ html[data-ui-theme="charcoal"] .cr-guide-note{background:#374b53;color:#f3e8bd;b
    '539':{title:'今彩539全餐',intro:'透過套餐一次產生今彩539全餐投注。',steps:['點選「今彩539全餐」。','檢查套餐號碼、注數與金額。','確認後進入 QR 畫面。'],note:'請以投注明細與投注站核算結果為準。'},
    power:{title:'威力彩全餐',intro:'透過套餐一次產生威力彩全餐投注。',steps:['點選「威力彩全餐」。','檢查第一區、第二區號碼及總金額。','確認後進入 QR 畫面。'],note:'請以投注明細與投注站核算結果為準。'},
    'power-super':{title:'威力彩超級全餐',intro:'產生威力彩超級全餐投注。',steps:['點選「威力彩超級全餐」。','確認第一區、第二區與產生的所有注數。','確認投注金額後進入 QR 畫面。'],note:'請確認是否符合投注機支援的投注規格。'},
-   general:{title:'選擇玩法',intro:'選好彩種後，可在「一般投注」或「包牌玩法」中選擇適合的操作方式。',steps:['一般選號可自行挑號或快選；未開選號會排除已收錄歷史組合。','便利快選可直接輸入注數；包牌玩法則以母號、立柱或條件展開多注。','點選任一玩法即可進入；首次使用會顯示該玩法的操作教學。'],note:'教學只會在同一彩種的該玩法第一次使用時自動顯示，之後可隨時按「？」重看。'}
+   general:{title:'選擇玩法',intro:'選好彩種後，可在「一般投注」或「包牌玩法」中選擇適合的操作方式。',steps:['一般選號可自行挑號或快選；未開選號會排除已收錄歷史組合。','便利快選可直接輸入注數；包牌玩法則以母號、立柱或條件展開多注。','點選任一玩法即可進入；首次使用會顯示該玩法的操作教學。'],note:'教學只會在同一玩法第一次使用時自動顯示；看過一次後，不分彩種都不會再自動跳出，之後可隨時按「？」重看。'}
  };
  // A guide is acknowledged once per play type, regardless of lottery game.
  // Import legacy records (game|play) so existing users do not have to read guides again.
@@ -12026,16 +12031,29 @@ html[data-ui-theme="charcoal"] .cr-guide-note{background:#374b53;color:#f3e8bd;b
    }
  },true);
  function manual(){const stage=document.body.dataset.mobileStage;
-   if(window.matchMedia('(max-width:600px)').matches&&stage==='games')return;
-   if(window.matchMedia('(max-width:600px)').matches&&stage==='plays'){
-     const current=selected&&selected.game===game()?selected:{game:game(),play:'general'};
-     show(current,false);return;
-   }
+   if(window.matchMedia('(max-width:600px)').matches&&stage!=='numbers')return;
    if(selected&&selected.game===game())show(selected,false);
    else{const active=root.querySelector('.side-actions-grid .mode-btn.active:not(:disabled)');show({game:game(),play:active?.id||'generalModeBtn'},false)}
  }
+ function syncGuideHelpVisibility(){
+   const isMobile=window.matchMedia('(max-width:600px)').matches;
+   const homeActive=!!document.querySelector('.page[data-page="home"]')?.classList.contains('active');
+   const stage=document.body.dataset.mobileStage||'';
+   const hasSelectedPlay=!!selected && selected.game===game() && selected.play!=='general';
+   const showMobile=!!(isMobile&&homeActive&&stage==='numbers'&&smartControlRow);
+   const showDesktop=!!(!isMobile&&homeActive&&hasSelectedPlay&&smartControlRow);
+   if(mobileHelp.hidden===showMobile)mobileHelp.hidden=!showMobile;
+   if(desktopHelp.hidden===showDesktop)desktopHelp.hidden=!showDesktop;
+ }
  mobileHelp.addEventListener('click',manual);desktopHelp.addEventListener('click',manual);
- window.AoerPlayGuide=Object.freeze({open:manual,hasSeen:(g,p)=>seen.has(p===undefined?g:p),resetForTesting:()=>{seen.clear();try{localStorage.removeItem(storageKey);localStorage.removeItem(legacyStorageKey)}catch(e){}}});
+ const guideVisibilityObserver=new MutationObserver(syncGuideHelpVisibility);
+ guideVisibilityObserver.observe(document.body,{attributes:true,attributeFilter:['data-mobile-stage','class']});
+ const homePage=document.querySelector('.page[data-page="home"]');
+ if(homePage)guideVisibilityObserver.observe(homePage,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('click',()=>setTimeout(syncGuideHelpVisibility,0),true);
+ window.addEventListener('resize',syncGuideHelpVisibility,{passive:true});
+ syncGuideHelpVisibility();
+ window.AoerPlayGuide=Object.freeze({open:manual,hasSeen:(g,p)=>seen.has(p===undefined?g:p),resetForTesting:()=>{seen.clear();try{localStorage.removeItem(storageKey);localStorage.removeItem(legacyStorageKey)}catch(e){};syncGuideHelpVisibility();}});
 })();
 </script>
 </body>
