@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
-<title>奧爾樂透選號｜V14-CR 歷史獎號開啟時同步</title>
+<title>奧爾樂透選號｜V14-CT 歷史獎號開啟時同步</title>
 <style>
 :root{--blue:#165DFF;--blue2:#0B3B9E;--yellow:#FFD54A;--red:#D93025;--bg:#F6F8FC;--card:#fff;--text:#172033;--muted:#667085;--line:#E3E8F0;--green:#1A7F37}
 *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);padding-bottom:92px}
@@ -2325,7 +2325,6 @@ html[data-ui-theme="charcoal"] #combo39Multiplier:focus-visible {
 <button aria-current="step" class="mobile-step-item is-current" data-mobile-step="games" type="button"><span aria-hidden="true" class="mobile-step-marker">●</span><span>彩種</span><i aria-hidden="true"></i></button>
 <button class="mobile-step-item is-pending" data-mobile-step="plays" disabled="" type="button"><span aria-hidden="true" class="mobile-step-marker">○</span><span>玩法</span><i aria-hidden="true"></i></button>
 <button class="mobile-step-item is-pending" data-mobile-step="numbers" disabled="" type="button"><span aria-hidden="true" class="mobile-step-marker">○</span><span>選號投注</span><i aria-hidden="true"></i></button>
-<button id="crMobileGuideHelp" class="cr-help-dot" type="button" aria-label="查看目前玩法教學" title="玩法教學">?</button>
 </div>
 <div aria-label="手機操作導覽" class="mobile-flow-header" id="mobileFlowHeader">
 <div class="mobile-flow-heading"><div class="mobile-flow-kicker" id="mobileFlowKicker">步驟 1 / 3</div>
@@ -2335,6 +2334,7 @@ html[data-ui-theme="charcoal"] #combo39Multiplier:focus-visible {
 <div class="mobile-summary-logo" id="mobileSummaryLogo"><span>請選擇彩種</span></div>
 <div class="mobile-summary-play" id="mobileSummaryPlay">選擇彩種後繼續</div>
 </div>
+<button id="crMobileGuideHelp" class="cr-help-dot" type="button" aria-label="查看目前玩法教學" title="玩法教學">?</button>
 <div aria-hidden="true" class="mobile-flow-progress"><span class="on"></span><span></span><span></span></div>
 <button disabled="" id="mobileFavoritesEntry" type="button">♡ 我的最愛</button></div>
 <section aria-label="選擇套餐玩法" class="mobile-combo-choices" id="mobileComboChoices">
@@ -11865,7 +11865,7 @@ html[data-ui-theme="charcoal"] .spring-combo-entry{background:#4d4640!important;
 })();
 </script>
 
-<!-- V14-CR: Contextual play guides. No lottery odds or QR encoding logic changed. -->
+<!-- V14-CS: Contextual play guides. No lottery odds or QR encoding logic changed. -->
 <div id="crGuideOverlay" class="cr-guide-overlay" hidden>
   <section class="cr-guide-sheet" role="dialog" aria-modal="true" aria-labelledby="crGuideTitle" aria-describedby="crGuideIntro" tabindex="-1">
     <div class="cr-guide-head">
@@ -11887,7 +11887,14 @@ html[data-ui-theme="charcoal"] .spring-combo-entry{background:#4d4640!important;
 @media(max-width:600px){
  .cr-desktop-guide-heading{display:none!important}
  #mobileStepNav{position:sticky!important}
- body[data-mobile-stage="plays"] #crMobileGuideHelp,body[data-mobile-stage="numbers"] #crMobileGuideHelp{display:inline-flex!important;position:absolute;z-index:5;left:calc(50% + 30px);top:4px;width:27px;height:27px;min-width:27px;min-height:27px;font-size:15px;box-shadow:0 0 0 2px #fff9}
+ /* The guide belongs below the selected-game / current-play summary card, not the step navigator. */
+ body[data-mobile-stage="plays"] #mobileFlowHeader,body[data-mobile-stage="numbers"] #mobileFlowHeader{margin-bottom:53px!important}
+ body[data-mobile-stage="plays"] #crMobileGuideHelp,body[data-mobile-stage="numbers"] #crMobileGuideHelp{
+   display:inline-flex!important;position:absolute!important;z-index:20;
+   right:35px!important;bottom:-45px!important;left:auto!important;top:auto!important;
+   width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+   padding:0!important;font-size:19px!important;box-shadow:0 1px 4px rgba(20,45,80,.14)!important;
+ }
 }
 .cr-guide-overlay[hidden]{display:none!important}
 .cr-guide-overlay{position:fixed!important;inset:0!important;z-index:150000!important;display:flex!important;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(16,29,44,.65);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -11943,9 +11950,24 @@ html[data-ui-theme="charcoal"] .cr-guide-note{background:#374b53;color:#f3e8bd;b
    'power-super':{title:'威力彩超級全餐',intro:'產生威力彩超級全餐投注。',steps:['點選「威力彩超級全餐」。','確認第一區、第二區與產生的所有注數。','確認投注金額後進入 QR 畫面。'],note:'請確認是否符合投注機支援的投注規格。'},
    general:{title:'選擇玩法',intro:'選好彩種後，可在「一般投注」或「包牌玩法」中選擇適合的操作方式。',steps:['一般選號可自行挑號或快選；未開選號會排除已收錄歷史組合。','便利快選可直接輸入注數；包牌玩法則以母號、立柱或條件展開多注。','點選任一玩法即可進入；首次使用會顯示該玩法的操作教學。'],note:'教學只會在同一彩種的該玩法第一次使用時自動顯示，之後可隨時按「？」重看。'}
  };
- const storageKey='aoer-play-guides-seen-v1';
+ // A guide is acknowledged once per play type, regardless of lottery game.
+ // Import legacy records (game|play) so existing users do not have to read guides again.
+ const storageKey='aoer-play-guides-seen-v2';
+ const legacyStorageKey='aoer-play-guides-seen-v1';
  const seen=new Set();
- try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))for(const x of saved){if(typeof x==='string')seen.add(x)}}catch(e){}
+ function normalizeSeenRecord(value){
+   if(typeof value!=='string'||!value)return '';
+   const sep=value.indexOf('|');
+   const play=sep<0?value:value.slice(sep+1);
+   return Object.prototype.hasOwnProperty.call(content,play)&&play!=='general'?play:'';
+ }
+ try{
+   for(const name of [storageKey,legacyStorageKey]){
+     const saved=JSON.parse(localStorage.getItem(name)||'[]');
+     if(Array.isArray(saved))for(const item of saved){const play=normalizeSeenRecord(item);if(play)seen.add(play)}
+   }
+   localStorage.setItem(storageKey,JSON.stringify([...seen]));
+ }catch(e){}
  let selected=null, pending=null, previousFocus=null;
  const guideTitle=document.getElementById('crGuideTitle');
  const guideGame=document.getElementById('crGuideGame');
@@ -11961,7 +11983,7 @@ html[data-ui-theme="charcoal"] .cr-guide-note{background:#374b53;color:#f3e8bd;b
    if(b.hasAttribute('data-combo-play'))return {game:'combo',play:b.dataset.comboPlay,button:b};
    return {game:game(),play:b.id,button:b};
  }
- function key(v){return v.game+'|'+v.play}
+ function key(v){return v.play}
  function saveSeen(v){if(!v||v.play==='general')return;seen.add(key(v));try{localStorage.setItem(storageKey,JSON.stringify([...seen]))}catch(e){}}
  function show(v,automatic=false,after=null){
    const d=content[v.play]||content.general;
@@ -12013,7 +12035,7 @@ html[data-ui-theme="charcoal"] .cr-guide-note{background:#374b53;color:#f3e8bd;b
    else{const active=root.querySelector('.side-actions-grid .mode-btn.active:not(:disabled)');show({game:game(),play:active?.id||'generalModeBtn'},false)}
  }
  mobileHelp.addEventListener('click',manual);desktopHelp.addEventListener('click',manual);
- window.AoerPlayGuide=Object.freeze({open:manual,hasSeen:(g,p)=>seen.has(g+'|'+p),resetForTesting:()=>{seen.clear();try{localStorage.removeItem(storageKey)}catch(e){}}});
+ window.AoerPlayGuide=Object.freeze({open:manual,hasSeen:(g,p)=>seen.has(p===undefined?g:p),resetForTesting:()=>{seen.clear();try{localStorage.removeItem(storageKey);localStorage.removeItem(legacyStorageKey)}catch(e){}}});
 })();
 </script>
 </body>
