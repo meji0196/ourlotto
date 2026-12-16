@@ -5623,14 +5623,32 @@ function renderBingoSystemMultiPanel(){
  const on=currentGame==='bingo'&&bingoCurrentMode()==='star'&&bingoSystemSelections[currentBetIndex];
  panel.hidden=!on;
  document.body.classList.toggle('da-bingo-system-multi-active',on);
- const mobileSelector=document.getElementById('aiBingoStarSelect');
- if(mobileSelector){mobileSelector.hidden=on;mobileSelector.disabled=on||bingoCurrentMode()!=='star';if(on)mobileSelector.style.setProperty('display','none','important');else mobileSelector.style.removeProperty('display');}
- if(!on)return;
  const chosen=bingoSystemSelectedStars(),confirmed=bingoSystemStarsConfirmed[currentBetIndex];
+ const mobileSelector=document.getElementById('aiBingoStarSelect');
+ if(mobileSelector){
+   const mobileSystemMode=on&&window.matchMedia&&window.matchMedia('(max-width:600px)').matches;
+   mobileSelector.hidden=false;
+   mobileSelector.disabled=bingoCurrentMode()!=='star';
+   mobileSelector.dataset.systemMode=mobileSystemMode?'true':'false';
+   if(mobileSystemMode){
+     mobileSelector.setAttribute('aria-label','選擇BINGO系統包牌星數');
+     mobileSelector.innerHTML=['<option value="">系統星數</option>'].concat(Array.from({length:10},(_,i)=>{const k=i+1;return `<option value="${k}">${chosen.includes(k)?'✓ ':''}${k}星</option>`})).join('');
+     mobileSelector.value='';
+     mobileSelector.title=chosen.length?`已選：${chosen.join('、')}星`:'請選擇系統包牌星數';
+   }else{
+     mobileSelector.setAttribute('aria-label','選擇BINGO星數');
+     mobileSelector.innerHTML=Array.from({length:10},(_,i)=>{const k=i+1;return `<option value="${k}">${k}星</option>`}).join('');
+     mobileSelector.value=String(bingoCurrentStar());
+     mobileSelector.title='選擇BINGO星數';
+   }
+   mobileSelector.style.removeProperty('display');
+ }
+ panel.dataset.mobileSystemSelect=on&&window.matchMedia&&window.matchMedia('(max-width:600px)').matches?'true':'false';
+ if(!on)return;
  const choices=document.getElementById('bingoSystemStarChoices');
  choices.innerHTML=Array.from({length:10},(_,i)=>{const k=i+1,active=chosen.includes(k);return `<button type="button" data-da-star="${k}" class="da-star-option ${active?'active':''}" aria-pressed="${active}">${k}星</button>`}).join('');
  const status=document.getElementById('bingoSystemConfirmState');
- status.textContent=confirmed?`已確認 ${chosen.join('、')}星`:'請選星數並按確認';
+ status.textContent=confirmed?`已確認 ${chosen.join('、')}星`:(chosen.length?`已選 ${chosen.join('、')}星，請按確認`:'請選星數並按確認');
  const confirm=document.getElementById('bingoSystemConfirmStars');
  confirm.disabled=!chosen.length||confirmed;confirm.textContent=confirmed?'星數已確認 ✓':'確認星數';
  const preview=document.getElementById('bingoSystemStarPreview');
@@ -9105,6 +9123,9 @@ header,nav{background:#FFFCF2;border-color:#EAD79E}
     border-radius:9px;border:1px solid #9dc7f5;background:white;color:#225d9c;
     font-size:13px;font-weight:850;padding:3px;
   }
+  #aiMobilePickTools #aiBingoStarSelect[data-system-mode="true"]{min-width:94px;max-width:108px}
+  #bingoSystemMultiPanel[data-mobile-system-select="true"] #bingoSystemStarChoices{display:none!important}
+  #bingoSystemMultiPanel[data-mobile-system-select="true"] .da-bingo-system-actions{justify-content:flex-start;gap:8px}
   #aiMobilePickTools #bingoSuperPageToggle{height:44px;min-width:82px!important;padding:6px 7px;font-size:13px}
   #aiMobilePickTools #bingoTopRow #machineClear{margin-left:auto!important}
   body.ai-mobile-bingo[data-mobile-stage="numbers"] #lottoMachine #aiMobilePickRow #drawBtn{min-width:110px!important}
@@ -9119,6 +9140,7 @@ header,nav{background:#FFFCF2;border-color:#EAD79E}
     #aiMobilePickTools #combo39Controls .combo39-mult-wrap{font-size:11px!important;gap:2px!important}
     #aiMobilePickTools #combo39Controls #combo39Multiplier{width:42px!important;min-width:42px!important;max-width:42px!important;font-size:12px!important}
     #aiMobilePickTools #aiBingoStarSelect{min-width:60px;max-width:62px;font-size:12px}
+    #aiMobilePickTools #aiBingoStarSelect[data-system-mode="true"]{min-width:82px;max-width:90px}
     #aiMobilePickTools #bingoSuperPageToggle{min-width:72px!important;font-size:12px!important}
     #aiMobilePickTools #bingoTopRow #machineClear,#aiMobilePickTools #bingoTopRow #mobileClearAll{font-size:11px!important;padding:8px 4px!important}
     #aiMobilePickTools #bingoTopRow{gap:3px!important}
@@ -9158,7 +9180,23 @@ header,nav{background:#FFFCF2;border-color:#EAD79E}
   bingoSelect.addEventListener('change',()=>{
     if(currentGame!=='bingo')return;
     if(bingoCurrentMode()!=='star'){
-      bingoSelect.value=String(bingoCurrentStar());
+      if(bingoSelect.dataset.systemMode==='true')bingoSelect.value='';
+      else bingoSelect.value=String(bingoCurrentStar());
+      return;
+    }
+    if(bingoSelect.dataset.systemMode==='true'){
+      const star=Math.max(1,Math.min(10,Number(bingoSelect.value)||0));
+      if(!star){bingoSelect.value='';return;}
+      const set=bingoSystemStarSets[currentBetIndex];
+      if(set.has(star))set.delete(star);else set.add(star);
+      bingoSystemStarsConfirmed[currentBetIndex]=false;
+      lastResult=null;
+      renderBingoControls();
+      renderBetTabs();
+      renderMachineTotal();
+      updateQuickPickUI();
+      if(typeof refreshMachineQrEnabled==='function')refreshMachineQrEnabled();
+      bingoSelect.value='';
       return;
     }
     const star=Math.max(1,Math.min(10,Number(bingoSelect.value)||1));
